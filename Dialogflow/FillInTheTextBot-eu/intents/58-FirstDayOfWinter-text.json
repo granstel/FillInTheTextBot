@@ -1,0 +1,234 @@
+{
+  "id": "bc0632bf-c4c9-4943-8ec0-bf335ed0013a",
+  "parentId": "ef145662-9b6f-41f3-90e0-668b1037cb40",
+  "rootParentId": "d291c001-eaf2-4136-853f-cbd2ef4cf12a",
+  "name": "58-FirstDayOfWinter-text",
+  "auto": true,
+  "contexts": [
+    "text-58"
+  ],
+  "responses": [
+    {
+      "resetContexts": false,
+      "action": "saveToRepeat",
+      "affectedContexts": [
+        {
+          "name": "text-58",
+          "lifespan": 0
+        }
+      ],
+      "parameters": [
+        {
+          "id": "922fd392-c5a6-4e28-9513-ad4dc134dc49",
+          "name": "text-name",
+          "required": false,
+          "dataType": "@sys.any",
+          "value": "«Первый день зимы».",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "94b0c8f7-d91c-48ec-968a-4de7256b3956",
+          "name": "kitchenItem",
+          "required": true,
+          "dataType": "@sys.any",
+          "value": "$kitchenItem",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "Назови кухонный предмет мужского рода."
+            },
+            {
+              "lang": "ru",
+              "value": "Что есть на кухне? Назови один предмет мужского рода."
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "f125a838-01eb-4f85-84b0-83422583f68b",
+          "name": "peopleCount",
+          "required": true,
+          "dataType": "@sys.number",
+          "value": "$peopleCount",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "А теперь назови число от пяти до двадцати."
+            },
+            {
+              "lang": "ru",
+              "value": "Выбери любое целое число от пяти до двадцати."
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "8586f146-d5ec-466f-b63e-395022e79033",
+          "name": "summerClothes",
+          "required": true,
+          "dataType": "@sys.any",
+          "value": "$summerClothes",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "Назови что-нибудь из летней одежды. Ответь во множественном числе."
+            },
+            {
+              "lang": "ru",
+              "value": "Что надевают летом в жару? Назови одежду во множественном числе."
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "1a3c3e70-07d0-4e99-93ca-ee97b5bd503f",
+          "name": "schoolSupplies",
+          "required": true,
+          "dataType": "@sys.any",
+          "value": "$schoolSupplies",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "Назови школьные принадлежности. Тоже во множественном числе."
+            },
+            {
+              "lang": "ru",
+              "value": "Что кладут в школьный рюкзак? Назови во множественном числе."
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "9183c78b-4bf7-44b3-ae01-38613a6448a1",
+          "name": "animal",
+          "required": true,
+          "dataType": "@sys.any",
+          "value": "$animal",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "И напоследок назови одно животное, которое живёт на суше."
+            },
+            {
+              "lang": "ru",
+              "value": "И последний вопрос. Какое животное живёт на суше? Назови одно."
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        }
+      ],
+      "messages": [
+        {
+          "type": "2",
+          "platform": "telegram",
+          "title": "",
+          "replies": [
+            "Повтори пожалуйста"
+          ],
+          "textToSpeech": "",
+          "lang": "ru",
+          "condition": ""
+        },
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "ru",
+          "speech": [
+            "Первого декабря Миша сунул в карман морковку и пошёл в парк лепить снеговика. За ночь снег укрыл все дорожки. У развилки Миша остановился и огляделся.\r\nСлева ребята наперегонки ехали по дорожке на фиолетовых снегокатах. У одного из них в руках был $kitchenItem.\r\nСправа $peopleCount человек наряжали ёлку. На всех были $summerClothes, а с веток уже свисали $schoolSupplies.\r\nА на пруду у проруби сидели двое рыбаков. Один держал удочку и уверял товарища, что вот-вот клюнет рыба размером как $animal.\r\nСнег мягкими хлопьями ложился на дорожки, на ёлку и на плечи рыбаков. Миша пожал плечами.\r\n— Ну, первый день зимы.\r\nОн подошёл к гоночной дорожке снегокатчиков и ботинком прочертил поперёк неё линию.\r\n— Кто первый до черты? — крикнул он ребятам.\r\nПервому, кто пересёк черту, он вручил морковку. Победитель поднял её над головой, как кубок, а остальные захлопали руками в варежках.\r\nЗдорово получилось! Сочиним ещё что-нибудь?",
+            "Первого декабря Миша сунул в карман морковку и пошёл в парк лепить снеговика. За ночь снег укрыл все дорожки. У развилки Миша остановился и огляделся.\r\nСлева ребята наперегонки ехали по дорожке на фиолетовых снегокатах. У одного из них в руках был $kitchenItem.\r\nСправа $peopleCount человек наряжали ёлку. На всех были $summerClothes, а с веток уже свисали $schoolSupplies.\r\nА на пруду у проруби сидели двое рыбаков. Один держал удочку и уверял товарища, что вот-вот клюнет рыба размером как $animal.\r\nСнег мягкими хлопьями ложился на дорожки, на ёлку и на плечи рыбаков. Миша пожал плечами.\r\n— Ну, первый день зимы.\r\nОн подошёл к ёлке и предложил свою морковку. Только-только её успели привязать к макушке, как туда вскарабкалась белка. Теперь, если постоять под ёлкой совсем тихо, можно было услышать, как хрустит верхушка.\r\nЗдорово получилось! Сочиним ещё что-нибудь?",
+            "Первого декабря Миша сунул в карман морковку и пошёл в парк лепить снеговика. За ночь снег укрыл все дорожки. У развилки Миша остановился и огляделся.\r\nСлева ребята наперегонки ехали по дорожке на фиолетовых снегокатах. У одного из них в руках был $kitchenItem.\r\nСправа $peopleCount человек наряжали ёлку. На всех были $summerClothes, а с веток уже свисали $schoolSupplies.\r\nА на пруду у проруби сидели двое рыбаков. Один держал удочку и уверял товарища, что вот-вот клюнет рыба размером как $animal.\r\nСнег мягкими хлопьями ложился на дорожки, на ёлку и на плечи рыбаков. Миша пожал плечами.\r\n— Ну, первый день зимы.\r\nОн подошёл к рыбакам и предложил морковку на наживку. Рыбак с удочкой насадил кусочек на крючок. Через минуту поплавок нырнул. Рыбак потянул леску, и из проруби показалась варежка.\r\n— Моя! — обрадовался он. — Я её тут в прошлом декабре потерял.\r\nЗдорово получилось! Сочиним ещё что-нибудь?"
+          ],
+          "condition": ""
+        },
+        {
+          "type": "4",
+          "title": "",
+          "payload": {
+            "Default": {
+              "Buttons": [
+                {
+                  "Text": "Да!",
+                  "IsQuickReply": true
+                }
+              ]
+            },
+            "Sber": {
+              "Buttons": [
+                {
+                  "Text": "Оценить историю",
+                  "IsQuickReply": true
+                }
+              ]
+            },
+            "Yandex": {
+              "Buttons": [
+                {
+                  "Text": "Оценить историю",
+                  "Url": "https://dialogs.yandex.ru/store/skills/12ef2083-sochinyal",
+                  "IsQuickReply": false
+                }
+              ]
+            },
+            "Marusia": {
+              "Buttons": [
+                {
+                  "Text": "Поблагодарить разработчиков",
+                  "Url": "https://vk.com/im?sel=-201360423",
+                  "IsQuickReply": false
+                }
+              ]
+            }
+          },
+          "textToSpeech": "",
+          "lang": "ru",
+          "condition": ""
+        }
+      ],
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": false,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": false,
+  "events": [
+    {
+      "name": "text-58"
+    }
+  ],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}
