@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/aspnet:11.0.0 AS base
+FROM mcr.microsoft.com/dotnet/aspnet:11.0.1 AS base
 WORKDIR /app
 EXPOSE 8080
 
