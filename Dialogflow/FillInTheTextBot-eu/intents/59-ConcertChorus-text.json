@@ -1,0 +1,209 @@
+{
+  "id": "22ccf754-8cae-42eb-8105-5042a48ce436",
+  "parentId": "f7896fd0-2f57-4983-8d37-db395b065e4b",
+  "rootParentId": "d291c001-eaf2-4136-853f-cbd2ef4cf12a",
+  "name": "59-ConcertChorus-text",
+  "auto": true,
+  "contexts": [
+    "text-59"
+  ],
+  "responses": [
+    {
+      "resetContexts": false,
+      "action": "saveToRepeat",
+      "affectedContexts": [
+        {
+          "name": "text-59",
+          "lifespan": 0
+        }
+      ],
+      "parameters": [
+        {
+          "id": "beac60bf-dcaa-4596-b96a-9b49ecdd925b",
+          "name": "text-name",
+          "required": false,
+          "dataType": "@sys.any",
+          "value": "«Припев для всей поляны».",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "4192b9c2-0644-4621-b2cc-43c4e42b6568",
+          "name": "instrument",
+          "required": true,
+          "dataType": "@sys.any",
+          "value": "$instrument",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "Назови инструмент, который можно найти в гараже."
+            },
+            {
+              "lang": "ru",
+              "value": "Какой инструмент бывает в гараже? Назови один."
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "0d493fa3-b8fb-4c8f-ac8a-c54ee75f61ec",
+          "name": "festival",
+          "required": true,
+          "dataType": "@sys.any",
+          "value": "#text-43-carry.festival",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "Как называется какой-нибудь музыкальный фестиваль? Можно придумать название."
+            },
+            {
+              "lang": "ru",
+              "value": "Назови музыкальный фестиваль. Он может быть выдуманным."
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "c9a3a42c-3f91-42e6-9374-7267a5f715d7",
+          "name": "drink",
+          "required": true,
+          "dataType": "@sys.any",
+          "value": "$drink",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "А теперь назови напиток, который можно подать на празднике."
+            },
+            {
+              "lang": "ru",
+              "value": "Какой напиток можно подать на празднике? Назови один."
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "944d92a9-479f-4709-8642-93c3948ff177",
+          "name": "name",
+          "required": true,
+          "dataType": "@sys.any",
+          "value": "$name",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "И напоследок — назови любое мужское имя."
+            },
+            {
+              "lang": "ru",
+              "value": "И последний вопрос. Какое мужское имя тебе нравится?"
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        }
+      ],
+      "messages": [
+        {
+          "type": "2",
+          "platform": "telegram",
+          "title": "",
+          "replies": [
+            "Повтори пожалуйста"
+          ],
+          "textToSpeech": "",
+          "lang": "ru",
+          "condition": ""
+        },
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "ru",
+          "speech": [
+            "Я пою в группе «$instrument». На фестивале «$festival» мы впервые играли нашу новую песню. Посреди куплета перед сценой зажглись сотни фонариков. Ух ты, думаю, уже понравилась! Только почему все светят себе под ноги?\r\nЯ замолчал, и группа тоже стихла.\r\n— Тут телефон потеряли! Там билеты на поезд! Хозяин обещал угостить всю поляну. Каждому — $drink! — крикнули из первого ряда.\r\nВ дальнем ряду кто-то поднял телефон над головой. Его стали передавать к сцене. Я дождался, пока хозяин заберёт его.\r\n— Нашли? Тогда этот припев — вам!\r\nПосле концерта $name, тот самый парень с билетами, прислал мне видео. Оказывается, телефон всё это время снимал. То сцена в кадре, то чья-то ладонь, то опять сцена. А в конце слышно, как вся поляна нам подпевает.\r\nТак у нашей группы появился первый клип. Снимала вся поляна. По очереди.\r\nПо-моему, здорово получилось! Сочиним ещё?"
+          ],
+          "condition": ""
+        },
+        {
+          "type": "4",
+          "title": "",
+          "payload": {
+            "Default": {
+              "Buttons": [
+                {
+                  "Text": "Да!",
+                  "IsQuickReply": true
+                }
+              ]
+            },
+            "Sber": {
+              "Buttons": [
+                {
+                  "Text": "Оценить историю",
+                  "IsQuickReply": true
+                }
+              ]
+            },
+            "Yandex": {
+              "Buttons": [
+                {
+                  "Text": "Оценить историю",
+                  "Url": "https://dialogs.yandex.ru/store/skills/12ef2083-sochinyal",
+                  "IsQuickReply": false
+                }
+              ]
+            },
+            "Marusia": {
+              "Buttons": [
+                {
+                  "Text": "Поблагодарить разработчиков",
+                  "Url": "https://vk.com/im?sel=-201360423",
+                  "IsQuickReply": false
+                }
+              ]
+            }
+          },
+          "textToSpeech": "",
+          "lang": "ru",
+          "condition": ""
+        }
+      ],
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": false,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": false,
+  "events": [
+    {
+      "name": "text-59"
+    }
+  ],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}
