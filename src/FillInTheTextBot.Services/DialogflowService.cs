@@ -6,16 +6,16 @@ using Google.Cloud.Dialogflow.V2;
 using Grpc.Core;
 using System.Linq;
 using FillInTheTextBot.Services.Configuration;
-using FillInTheTextBot.Services.Extensions;
 using GranSteL.Tools.ScopeSelector;
 using InternalModels = FillInTheTextBot.Models;
-using Microsoft.Extensions.Logging;
 using FillInTheTextBot.Services.Mapping;
 
 namespace FillInTheTextBot.Services
 {
     public class DialogflowService : IDialogflowService
     {
+        internal const string DetectIntentActivityName = "Dialogflow DetectIntent";
+
         private const string EventKey = "event:";
         private const string StartCommand = "/start";
         private const string ErrorCommand = "/error";
@@ -32,27 +32,21 @@ namespace FillInTheTextBot.Services
             {ErrorCommand, ErrorEventName}
         };
 
-        private readonly ILogger<DialogflowService> _log;
-
         private readonly ScopesSelector<SessionsClient> _sessionsClientSelector;
         private readonly ScopesSelector<ContextsClient> _contextsClientSelector;
 
         private readonly Dictionary<InternalModels.Source, Func<InternalModels.Request, string, EventInput>> _eventResolvers;
 
         public DialogflowService(
-            ILogger<DialogflowService> log,
             ScopesSelector<SessionsClient> sessionsClientSelector,
             ScopesSelector<ContextsClient> contextsClientSelector)
         {
-            _log = log;
             _sessionsClientSelector = sessionsClientSelector;
             _contextsClientSelector = contextsClientSelector;
 
             _eventResolvers = new Dictionary<InternalModels.Source, Func<InternalModels.Request, string, EventInput>>
             {
-                {InternalModels.Source.Yandex, DefaultWelcomeEventResolve},
-                {InternalModels.Source.Sber, DefaultWelcomeEventResolve},
-                {InternalModels.Source.Marusia, DefaultWelcomeEventResolve}
+                {InternalModels.Source.Yandex, DefaultWelcomeEventResolve}
             };
         }
 
@@ -109,14 +103,8 @@ namespace FillInTheTextBot.Services
                 context.TryGetParameterValue(nameof(DialogflowConfiguration.ProjectId), out string projectId);
                 context.TryGetParameterValue(nameof(DialogflowConfiguration.LanguageCode), out string languageCode);
                 context.TryGetParameterValue(nameof(DialogflowConfiguration.Region), out string region);
-                context.TryGetParameterValue(nameof(DialogflowConfiguration.LogQuery), out string logQuery);
 
                 var intentRequest = CreateQuery(request, projectId, languageCode, region);
-
-                bool.TryParse(logQuery, out var isLogQuery);
-
-                if (isLogQuery)
-                    _log.LogTrace($"Request:{System.Environment.NewLine}{intentRequest.Serialize()}");
 
                 DetectIntentResponse intentResponse;
 
@@ -124,7 +112,7 @@ namespace FillInTheTextBot.Services
                     .SetTag(nameof(context.ScopeId), context.ScopeId)
                     .SetTag("rpc.system", "grpc")
                     .SetTag("rpc.service", "google.cloud.dialogflow.v2.Sessions")
-                    .SetTag("rpc.method", "DetectIntent"), "Dialogflow DetectIntent"))
+                    .SetTag("rpc.method", "DetectIntent"), DetectIntentActivityName))
                 {
                     try
                     {
@@ -144,9 +132,6 @@ namespace FillInTheTextBot.Services
                         throw;
                     }
                 }
-
-                if (isLogQuery)
-                    _log.LogTrace($"Response:{System.Environment.NewLine}{intentResponse.Serialize()}");
 
                 var queryResult = intentResponse.QueryResult;
 

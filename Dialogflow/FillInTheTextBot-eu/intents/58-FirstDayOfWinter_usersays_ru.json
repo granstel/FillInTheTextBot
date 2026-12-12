@@ -1,0 +1,119 @@
+[
+  {
+    "id": "b6bd4731-5f7e-484a-9904-80004b67a47c",
+    "data": [
+      {
+        "text": "первый день зимы",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "b1aa11b0-0f97-4863-bcb3-f8a1ea7dab64",
+    "data": [
+      {
+        "text": "история первый день зимы",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "9a3e178a-1cee-4f58-8372-953d8530d6b1",
+    "data": [
+      {
+        "text": "давай сочиним первый день зимы",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "893a6b0e-5a1f-4ff8-bf5b-75d4f47feed7",
+    "data": [
+      {
+        "text": "хочу историю про первый день зимы",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "3982beae-c8bf-4141-8bb9-33297364e6a0",
+    "data": [
+      {
+        "text": "сочиним про начало зимы",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "1269c83a-a306-4b1c-8032-663f714fbfac",
+    "data": [
+      {
+        "text": "расскажи про первый день зимы",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "a49502d5-2d6f-42da-9e60-11707967c354",
+    "data": [
+      {
+        "text": "история про фиолетовые снегокаты",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "27327e60-3181-404d-a084-5f32fe43a7f2",
+    "data": [
+      {
+        "text": "давай про фиолетовые снегокаты",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "ec80b4d0-42a6-4821-97e5-fe4875afb785",
+    "data": [
+      {
+        "text": "история про первое декабря",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  }
+]
