@@ -15,7 +15,7 @@
     <PackageVersion Include="Grpc.AspNetCore" Version="2.85.0" />
     <PackageVersion Include="GranSteL.Helpers.Redis" Version="2.0.1" />
     <PackageVersion Include="GranSteL.Tools.ScopeSelector" Version="1.0.0" />
-    <PackageVersion Include="StackExchange.Redis" Version="3.4.35" />
+    <PackageVersion Include="StackExchange.Redis" Version="3.5.0" />
   </ItemGroup>
   <ItemGroup Label="Модели голосовых площадок">
     <PackageVersion Include="Yandex.Dialogs.Models" Version="2.0.1" />
