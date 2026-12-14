@@ -1,6 +1,6 @@
 #See https://aka.ms/containerfastmode to understand how Visual Studio uses this Dockerfile to build your images for faster debugging.
 
-FROM mcr.microsoft.com/dotnet/aspnet:11.0.0 AS base
+FROM mcr.microsoft.com/dotnet/aspnet:11.0.1 AS base
 WORKDIR /app
 # Начиная с .NET 8 образы по умолчанию слушают 8080. Порт зафиксирован явно,
 # чтобы контракт контейнера не поменялся вместе с версией рантайма.
@@ -9,7 +9,7 @@ ENV ASPNETCORE_HTTP_PORTS=80
 ENV DOTNET_ThreadPool_SpuriousDispatchNoSpinThreshold=0
 EXPOSE 80
 
-FROM mcr.microsoft.com/dotnet/sdk:11.0.100 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0.101 AS build
 WORKDIR /src
 # Central Package Management: без этого файла версии пакетов не заданы и restore падает
 COPY ["Directory.Packages.props", "./"]

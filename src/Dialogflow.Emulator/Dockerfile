@@ -1,8 +1,8 @@
-FROM mcr.microsoft.com/dotnet/aspnet:11.0.0 AS base
+FROM mcr.microsoft.com/dotnet/aspnet:11.0.1 AS base
 WORKDIR /app
 EXPOSE 8080
 
-FROM mcr.microsoft.com/dotnet/sdk:11.0.100 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0.101 AS build
 WORKDIR /src
 COPY ["Directory.Packages.props", "./"]
 COPY ["Dialogflow.Emulator/Dialogflow.Emulator.csproj", "Dialogflow.Emulator/"]

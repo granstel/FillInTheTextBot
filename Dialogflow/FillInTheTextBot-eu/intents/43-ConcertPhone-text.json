@@ -15,6 +15,10 @@
         {
           "name": "text-43",
           "lifespan": 0
+        },
+        {
+          "name": "text-43-carry",
+          "lifespan": 50
         }
       ],
       "parameters": [
