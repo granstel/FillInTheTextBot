@@ -1,0 +1,542 @@
+[
+  {
+    "id": "be0002b3-fc40-489b-9a53-50b06e4e6792",
+    "data": [
+      {
+        "text": "молоток",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "instrument"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "d5aa0f14-14dd-4f38-b93b-61685421da46",
+    "data": [
+      {
+        "text": "шуруповёрт",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "instrument"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "c4b0095d-0de3-45a9-acf6-f63798d1b8f8",
+    "data": [
+      {
+        "text": "отвёртка",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "instrument"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "5131cf98-92b5-4a7e-901a-57c4f0362461",
+    "data": [
+      {
+        "text": "напильник",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "instrument"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "20c59c4c-21b2-4a2f-b38a-d286b5ab9ca8",
+    "data": [
+      {
+        "text": "плоскогубцы",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "instrument"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "d08a757c-3f76-4ee0-992e-d244b796fd7a",
+    "data": [
+      {
+        "text": "лобзик",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "instrument"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "8ff8c984-d019-48b6-ab9c-e3254cecd550",
+    "data": [
+      {
+        "text": "гаечный ключ",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "instrument"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "76fa42c3-2020-4632-a9e1-3c89e5af1250",
+    "data": [
+      {
+        "text": "рулетка",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "instrument"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "135c15b0-f901-4331-80ca-43093bb0968d",
+    "data": [
+      {
+        "text": "тиски",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "instrument"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "83740936-d89f-4c3f-ba2e-744ee90de2a0",
+    "data": [
+      {
+        "text": "Мята",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "festival"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "3f6f3f6a-7541-4335-8c36-e3f1370869b8",
+    "data": [
+      {
+        "text": "Громкий берег",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "festival"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "e65504d7-c34a-4c22-9dde-7e1d73a283a2",
+    "data": [
+      {
+        "text": "Северный звук",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "festival"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "c0542660-5612-4457-bf7f-b697df802ba3",
+    "data": [
+      {
+        "text": "Зелёный шум",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "festival"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "1704fdeb-1f67-4070-b694-6c649471bd58",
+    "data": [
+      {
+        "text": "Солнечный бит",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "festival"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "c8437b06-6c3e-420a-9241-76842791bdd9",
+    "data": [
+      {
+        "text": "Летний гул",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "festival"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "1e50385e-74d3-49b6-bd83-9ff398884cfc",
+    "data": [
+      {
+        "text": "Электрополе",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "festival"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "abd804ba-bd5d-4bf3-b2c7-6342a827246e",
+    "data": [
+      {
+        "text": "Выходной на сцене",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "festival"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "2b28d22f-1bbd-4dcd-a05d-5e88cb939341",
+    "data": [
+      {
+        "text": "Музыка во дворе",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "festival"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "4c668c73-810c-4b87-94c4-6a70b078999d",
+    "data": [
+      {
+        "text": "лимонад",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "drink"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "c6f0d0af-1c0b-4a45-945f-9c827b4922fb",
+    "data": [
+      {
+        "text": "морс",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "drink"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "295ee48f-ab95-4183-bb31-c2edaddc1e60",
+    "data": [
+      {
+        "text": "яблочный сок",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "drink"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "1a12fee9-6792-4834-86d4-5b5d64ff7e07",
+    "data": [
+      {
+        "text": "компот",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "drink"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "6f813c03-1756-48b4-b18f-ec460250c9d8",
+    "data": [
+      {
+        "text": "чай",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "drink"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "ad689f63-8b77-4a23-b406-0d96448d99e5",
+    "data": [
+      {
+        "text": "квас",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "drink"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "ff9da916-561a-4424-93ef-88e6df422f5e",
+    "data": [
+      {
+        "text": "тархун",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "drink"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "efddd644-914e-4b1b-ae6e-785ce5b4591d",
+    "data": [
+      {
+        "text": "какао",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "drink"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "761289c2-e0a8-45ae-ae5f-1dae9d51a3a3",
+    "data": [
+      {
+        "text": "молочный коктейль",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "drink"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "84a07c88-3d97-4284-9be3-a2591c31a3ed",
+    "data": [
+      {
+        "text": "Паша",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "name"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "e7fc5869-f52a-47e8-8eba-15ebf69de019",
+    "data": [
+      {
+        "text": "Дима",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "name"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "a84fd784-92f9-4ba0-8a7f-c8b194417a18",
+    "data": [
+      {
+        "text": "Саша",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "name"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "f2bd3c5d-a0f7-4e71-bf18-de0a784f48d8",
+    "data": [
+      {
+        "text": "Игорь",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "name"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "b4d4593d-4cc8-4324-9bd7-54e1943f06a9",
+    "data": [
+      {
+        "text": "Миша",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "name"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "14399a96-67ba-43af-8126-7d21dfd8417d",
+    "data": [
+      {
+        "text": "Костя",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "name"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "fd1e8ace-a7c0-47fc-aa57-a042a768c370",
+    "data": [
+      {
+        "text": "Андрей",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "name"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "17bb4eb0-4c51-4a27-bab5-1571cca180f2",
+    "data": [
+      {
+        "text": "Федя",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "name"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "4efd7437-37f8-4e27-8ac0-8ff5a889b3dc",
+    "data": [
+      {
+        "text": "Артём",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "name"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  }
+]
