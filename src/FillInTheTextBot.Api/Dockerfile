@@ -9,7 +9,7 @@ ENV ASPNETCORE_HTTP_PORTS=80
 ENV DOTNET_ThreadPool_SpuriousDispatchNoSpinThreshold=0
 EXPOSE 80
 
-FROM mcr.microsoft.com/dotnet/sdk:11.0.100 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0.101 AS build
 WORKDIR /src
 # Central Package Management: без этого файла версии пакетов не заданы и restore падает
 COPY ["Directory.Packages.props", "./"]
