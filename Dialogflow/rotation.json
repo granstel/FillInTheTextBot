@@ -127,6 +127,15 @@
       ]
     },
     {
+      "id": "winter",
+      "from": "12-01",
+      "to": "03-01",
+      "hideOutside": true,
+      "texts": [
+        "text-60"
+      ]
+    },
+    {
       "id": "zodiac-capricorn",
       "from": "12-22",
       "to": "01-19",
