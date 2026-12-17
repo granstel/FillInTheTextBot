@@ -1,0 +1,232 @@
+{
+  "id": "7ac0f163-8455-4af0-bad7-9dc7d371f617",
+  "parentId": "85759b4c-c831-40a5-840c-37eb22594a9f",
+  "rootParentId": "d291c001-eaf2-4136-853f-cbd2ef4cf12a",
+  "name": "60-Feti-text",
+  "auto": true,
+  "contexts": [
+    "text-60"
+  ],
+  "responses": [
+    {
+      "resetContexts": false,
+      "action": "saveToRepeat",
+      "affectedContexts": [
+        {
+          "name": "text-60",
+          "lifespan": 0
+        }
+      ],
+      "parameters": [
+        {
+          "id": "d4b7c838-c9c3-42d2-b3ba-e85b1b42c1d2",
+          "name": "text-name",
+          "required": false,
+          "dataType": "@sys.any",
+          "value": "«Кошка Фети и рисинка».",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "0bb861e2-7ca8-4ba9-a326-d9324004ce17",
+          "name": "number",
+          "required": true,
+          "dataType": "@sys.number",
+          "value": "$number",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "Назови число от пяти до десяти."
+            },
+            {
+              "lang": "ru",
+              "value": "Выбери любое число от пяти до десяти."
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "d8a9b619-b074-4fc2-b99f-712f2b7dd9a6",
+          "name": "name",
+          "required": true,
+          "dataType": "@sys.any",
+          "value": "$name",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "Как бы ты назвал щенка-мальчика?"
+            },
+            {
+              "lang": "ru",
+              "value": "Придумай кличку для щенка. Он мальчик."
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "3f7078ec-45af-4825-a1bf-4f41893c4dfa",
+          "name": "food",
+          "required": true,
+          "dataType": "@sys.any",
+          "value": "$food",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "Какое блюдо ты любишь больше всего?"
+            },
+            {
+              "lang": "ru",
+              "value": "Назови своё любимое блюдо."
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "e147958d-566a-4ef8-80e1-e1cf2a6a4593",
+          "name": "adjective",
+          "required": true,
+          "dataType": "@sys.any",
+          "value": "$adjective",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "Теперь ответь одним словом на вопрос «какой?»"
+            },
+            {
+              "lang": "ru",
+              "value": "Скажи любое прилагательное. Какой?"
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "b7424491-fb6f-4f56-8433-31d76847bb79",
+          "name": "animal",
+          "required": true,
+          "dataType": "@sys.any",
+          "value": "$animal",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "И напоследок назови крупное животное мужского рода."
+            },
+            {
+              "lang": "ru",
+              "value": "И последний вопрос. Какое большое животное мужского рода ты знаешь?"
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        }
+      ],
+      "messages": [
+        {
+          "type": "2",
+          "platform": "telegram",
+          "title": "",
+          "replies": [
+            "Повтори пожалуйста"
+          ],
+          "textToSpeech": "",
+          "lang": "ru",
+          "condition": ""
+        },
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "ru",
+          "speech": [
+            "Вечером кошка Фети так неслась по коридору, что на повороте её обогнал собственный хвост!\r\nВдруг — стоп! На полу крошечная белая соринка.\r\n«Рисинка!» — обрадовалась Фети. Лизнула — а та растаяла на языке! А вот и вторая, прямо на нос!\r\nФети поймала языком ещё $number штук и подняла голову. В открытое окно летел снег. Так это же снежинки!\r\nПришла хозяйка, закрыла окно и из снега на подоконнике слепила котёнка. А усы ему сделала из двух макаронин.\r\n— Фети, знакомься! Это $name.\r\nФети подвинула ему миску.\r\n— У меня сегодня на ужин $food. Ешь, а то так и останешься маленьким!\r\nУтром Фети везде искала котёнка, но так и не нашла. Только лапы на подоконнике намочила.\r\nТут в окно постучала хозяйка.\r\nК стеклу прижался громадный кошачий нос! Во дворе сидел снежный кот, огромный, как $adjective $animal. Хозяйка со стремянки поправляла ему усы.\r\n«Хорошо, что я ему добавки не дала!» — подумала Фети.\r\nЗдорово получилось! Сочиним ещё?"
+          ],
+          "condition": ""
+        },
+        {
+          "type": "4",
+          "title": "",
+          "payload": {
+            "Default": {
+              "Buttons": [
+                {
+                  "Text": "Да!",
+                  "IsQuickReply": true
+                }
+              ]
+            },
+            "Sber": {
+              "Buttons": [
+                {
+                  "Text": "Оценить историю",
+                  "IsQuickReply": true
+                }
+              ]
+            },
+            "Yandex": {
+              "Buttons": [
+                {
+                  "Text": "Оценить историю",
+                  "Url": "https://dialogs.yandex.ru/store/skills/12ef2083-sochinyal",
+                  "IsQuickReply": false
+                }
+              ]
+            },
+            "Marusia": {
+              "Buttons": [
+                {
+                  "Text": "Поблагодарить разработчиков",
+                  "Url": "https://vk.com/im?sel=-201360423",
+                  "IsQuickReply": false
+                }
+              ]
+            }
+          },
+          "textToSpeech": "",
+          "lang": "ru",
+          "condition": ""
+        }
+      ],
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": false,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": false,
+  "events": [
+    {
+      "name": "text-60"
+    }
+  ],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}

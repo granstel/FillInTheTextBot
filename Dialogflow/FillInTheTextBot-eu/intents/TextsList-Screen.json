@@ -226,7 +226,7 @@
         },
         {
           "type": "1",
-          "platform": "telegram",
+          "platform": "slack",
           "title": "истории",
           "buttons": [
             {
@@ -332,6 +332,19 @@
             },
             {
               "text": "Припев для всей поляны"
+            }
+          ],
+          "textToSpeech": "",
+          "lang": "ru",
+          "condition": ""
+        },
+        {
+          "type": "1",
+          "platform": "telegram",
+          "title": "истории",
+          "buttons": [
+            {
+              "text": "Кошка Фети и рисинка"
             }
           ],
           "textToSpeech": "",
