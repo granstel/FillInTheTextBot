@@ -118,20 +118,12 @@
       ]
     },
     {
-      "id": "first-day-of-winter",
-      "from": "12-01",
-      "to": "12-03",
-      "hideOutside": false,
-      "texts": [
-        "text-58"
-      ]
-    },
-    {
       "id": "winter",
       "from": "12-01",
       "to": "03-01",
       "hideOutside": true,
       "texts": [
+        "text-58",
         "text-60"
       ]
     },
