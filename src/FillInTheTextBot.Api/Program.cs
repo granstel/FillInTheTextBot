@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using FillInTheTextBot.Api.DI;
+using FillInTheTextBot.Api.Endpoints;
 using FillInTheTextBot.Api.Health;
 using FillInTheTextBot.Api.Logging;
 using FillInTheTextBot.Api.Middleware;
@@ -83,6 +84,7 @@ public class Program
         }
 
         app.MapYandexEndpoints();
+        app.MapRotationWebhook();
         app.MapPrometheusScrapingEndpoint();
         app.MapHealthChecks(ReadinessHealthCheck.Route);
         app.Run();

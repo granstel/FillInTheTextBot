@@ -461,6 +461,20 @@ namespace FillInTheTextBot.Services.Tests.Rotation
             Assert.That(eventName, Is.EqualTo("text-2"));
         }
 
+        [TestCase("10-01", "10-10")]
+        [TestCase("12-20", "01-10")]
+        public void SelectEvent_WelcomeCampaign_DoesNotAffectRotation(string from, string to)
+        {
+            SetCampaigns(new RotationCampaign
+            {
+                Id = "welcome", From = from, To = to, Welcome = true, HideOutside = true, Texts = ["text-2"]
+            });
+
+            var events = PlayCycle(new RotationState());
+
+            Assert.That(events, Is.EqualTo(new[] { "text-40", "text-33", "text-34-1", "text-1", "text-2", "texts-over" }));
+        }
+
         private void SetCampaigns(params RotationCampaign[] campaigns)
         {
             _store.Snapshot.Rules.Campaigns = campaigns;

@@ -42,6 +42,8 @@ AppConfiguration__Tracing__DialogflowResponseTimingEnabled=false
 
 # Необязательный токен GitHub только на чтение публичного репозитория: лимит API 5000 запросов в час вместо 60
 # AppConfiguration__Rotation__GitHubToken=
+# Секрет webhook GitHub, события push, путь /admin/rotation/refresh
+# AppConfiguration__Rotation__GitHubWebhookSecret=
 
 # Токены проверки входящих запросов от площадок
 FITB-YANDEX-INCOMINGTOKEN=CHANGE-ME

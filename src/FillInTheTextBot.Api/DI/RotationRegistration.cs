@@ -22,7 +22,8 @@ namespace FillInTheTextBot.Api.DI
             }
 
             services.AddHttpClient<IRotationSource, GitHubRotationSource>(client => client.Timeout = SourceTimeout);
-            services.AddHostedService<RotationRefreshService>();
+            services.AddSingleton<RotationRefreshService>();
+            services.AddHostedService(provider => provider.GetRequiredService<RotationRefreshService>());
         }
     }
 }

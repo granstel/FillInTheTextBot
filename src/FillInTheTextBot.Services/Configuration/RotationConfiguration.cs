@@ -12,6 +12,8 @@ namespace FillInTheTextBot.Services.Configuration
         /// <summary>Токен GitHub только на чтение: поднимает лимит запросов к API.</summary>
         public string GitHubToken { get; set; }
 
+        public string GitHubWebhookSecret { get; set; }
+
         public int RefreshIntervalMinutes { get; set; } = 10;
 
         /// <summary>Сколько не выдавать историю, которую агент Dialogflow не знает.</summary>

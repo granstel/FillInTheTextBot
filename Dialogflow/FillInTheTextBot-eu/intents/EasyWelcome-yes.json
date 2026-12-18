@@ -11,14 +11,19 @@
     {
       "resetContexts": false,
       "action": "GetText",
-      "affectedContexts": [],
+      "affectedContexts": [
+        {
+          "name": "welcome-new-text",
+          "lifespan": 0
+        }
+      ],
       "parameters": [
         {
           "id": "9079bcd2-6c86-492a-9e82-d7bf877b055d",
           "name": "textKey",
           "required": false,
           "dataType": "@sys.any",
-          "value": "text-60",
+          "value": "#welcome-new-text.textKey",
           "defaultValue": "",
           "isList": false,
           "prompts": [],

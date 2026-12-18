@@ -1,5 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
+using System.Security.Cryptography;
+using System.Text;
 using System.Text.Json.Nodes;
 using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Containers;
@@ -21,12 +23,14 @@ public class RotationFlowTests
 {
     private const string AnotherStory = "давай другую историю";
     private const int RedisPort = 6379;
+    private const string WebhookSecret = "synthetic-rotation-webhook";
 
     private EmulatorFixture _emulator = null!;
     private IContainer _redis = null!;
     private WebApplicationFactory<Program> _factory = null!;
     private HttpClient _client = null!;
     private string _yandexPath = null!;
+    private RotationHttpHandler _rotationHandler = null!;
 
     [OneTimeSetUp]
     public async Task OneTimeSetUp()
@@ -48,7 +52,8 @@ public class RotationFlowTests
         var tree = new { tree = files.Select(file => new { path = Path.GetFileName(file), type = "blob" }) };
         var rules = JsonNode.Parse(File.ReadAllText(Path.Combine(dialogflowPath, "rotation.json")))!.AsObject();
         rules["campaigns"] = new JsonArray();
-        var source = new GitHubRotationSource(new HttpClient(new RotationHttpHandler(tree, rules)), new RotationConfiguration
+        _rotationHandler = new RotationHttpHandler(tree, rules);
+        var source = new GitHubRotationSource(new HttpClient(_rotationHandler), new RotationConfiguration
         {
             StoriesUrl = "https://rotation.test/stories",
             RulesUrl = "https://rotation.test/rules"
@@ -62,6 +67,7 @@ public class RotationFlowTests
             builder.UseSetting("AppConfiguration:Redis:ConnectionString", $"localhost:{_redis.GetMappedPublicPort(RedisPort)}");
             builder.UseSetting("AppConfiguration:Tracing:Port", "0");
             builder.UseSetting("AppConfiguration:Shutdown:DrainDelaySeconds", "0");
+            builder.UseSetting("AppConfiguration:Rotation:GitHubWebhookSecret", WebhookSecret);
             builder.UseSetting("Logging:LogLevel:Default", "Warning");
 
             builder.ConfigureTestServices(services => services.AddSingleton<IRotationSource>(source));
@@ -132,6 +138,80 @@ public class RotationFlowTests
 
         Assert.That(next.IsDone(0), Is.True, "Брошенная история закрыта на круг");
         Assert.That(next.Current, Is.EqualTo(37));
+    }
+
+    [Test]
+    public async Task RotationWebhook_ValidPush_RefreshesInBackgroundDuringConversation()
+    {
+        var store = _factory.Services.GetRequiredService<RotationStore>();
+        var previous = store.Snapshot;
+        RotationSnapshot? firstApplied = null;
+        var gate = _rotationHandler.BlockNextRefresh();
+        RefreshGate? nextGate = null;
+
+        try
+        {
+            using var response = await SendWebhookAsync("push", """{"ref":"refs/heads/master","deleted":false}""")
+                .WaitAsync(TimeSpan.FromSeconds(10));
+            Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.Accepted));
+            await gate.Started.Task.WaitAsync(TimeSpan.FromSeconds(10));
+
+            nextGate = _rotationHandler.BlockNextRefresh();
+            var requests = _rotationHandler.StoryRequests;
+            using var second = await SendWebhookAsync("push", """{"ref":"refs/heads/master"}""");
+            using var third = await SendWebhookAsync("push", """{"ref":"refs/heads/master"}""");
+            Assert.That(second.StatusCode, Is.EqualTo(HttpStatusCode.Accepted));
+            Assert.That(third.StatusCode, Is.EqualTo(HttpStatusCode.Accepted));
+            Assert.That(_rotationHandler.StoryRequests, Is.EqualTo(requests));
+
+            var user = new YandexUser();
+            await user.SayAsync(this, string.Empty).WaitAsync(TimeSpan.FromSeconds(10));
+            var story = await user.SayAsync(this, AnotherStory).WaitAsync(TimeSpan.FromSeconds(10));
+
+            Assert.That(story.Current, Is.EqualTo(0));
+            Assert.That(store.Snapshot, Is.SameAs(previous));
+            gate.Release.TrySetResult();
+            await nextGate.Started.Task.WaitAsync(TimeSpan.FromSeconds(10));
+            Assert.That(_rotationHandler.StoryRequests, Is.EqualTo(requests + 1));
+            firstApplied = store.Snapshot;
+            Assert.That(firstApplied, Is.Not.SameAs(previous));
+        }
+        finally
+        {
+            gate.Release.TrySetResult();
+            nextGate?.Release.TrySetResult();
+        }
+
+        for (var attempt = 0; attempt < 100 && ReferenceEquals(store.Snapshot, firstApplied); attempt++)
+        {
+            await Task.Delay(100);
+        }
+        Assert.That(store.Snapshot, Is.Not.SameAs(firstApplied));
+    }
+
+    [TestCase("push", """{"ref":"refs/heads/master"}""", false, HttpStatusCode.Unauthorized)]
+    [TestCase("push", "{", true, HttpStatusCode.BadRequest)]
+    [TestCase("push", """{"ref":"refs/heads/feature"}""", true, HttpStatusCode.NoContent)]
+    [TestCase("push", """{"ref":"refs/heads/master","deleted":true}""", true, HttpStatusCode.NoContent)]
+    [TestCase("ping", "{}", true, HttpStatusCode.NoContent)]
+    public async Task RotationWebhook_IgnoresUnauthorizedOrUnrelatedEvents(string eventName, string payload,
+        bool validSignature, HttpStatusCode status)
+    {
+        using var response = await SendWebhookAsync(eventName, payload, validSignature);
+        Assert.That(response.StatusCode, Is.EqualTo(status));
+    }
+
+    private async Task<HttpResponseMessage> SendWebhookAsync(string eventName, string payload, bool validSignature = true)
+    {
+        var secret = validSignature ? WebhookSecret : "wrong-synthetic-secret";
+        var signature = HMACSHA256.HashData(Encoding.UTF8.GetBytes(secret), Encoding.UTF8.GetBytes(payload));
+        using var request = new HttpRequestMessage(HttpMethod.Post, "/admin/rotation/refresh")
+        {
+            Content = new StringContent(payload, Encoding.UTF8, "application/json")
+        };
+        request.Headers.Add("X-GitHub-Event", eventName);
+        request.Headers.Add("X-Hub-Signature-256", "sha256=" + Convert.ToHexStringLower(signature));
+        return await _client.SendAsync(request);
     }
 
     private async Task<JsonNode> PostYandexAsync(object payload)
@@ -234,15 +314,43 @@ public class RotationFlowTests
 
     private sealed class RotationHttpHandler(object tree, JsonObject rules) : HttpMessageHandler
     {
-        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        private RefreshGate? _nextRefresh;
+        private int _storyRequests;
+
+        public int StoryRequests => Volatile.Read(ref _storyRequests);
+
+        public RefreshGate BlockNextRefresh()
         {
+            var gate = new RefreshGate();
+            Interlocked.Exchange(ref _nextRefresh, gate);
+            return gate;
+        }
+
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            if (request.RequestUri?.AbsolutePath == "/stories")
+            {
+                Interlocked.Increment(ref _storyRequests);
+                if (Interlocked.Exchange(ref _nextRefresh, null) is { } gate)
+                {
+                    gate.Started.TrySetResult();
+                    await gate.Release.Task.WaitAsync(cancellationToken);
+                }
+            }
+
             var content = request.RequestUri?.AbsolutePath switch
             {
                 "/stories" => JsonContent.Create(tree),
                 "/rules" => JsonContent.Create(rules),
                 _ => throw new InvalidOperationException(request.RequestUri?.ToString())
             };
-            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = content });
+            return new HttpResponseMessage(HttpStatusCode.OK) { Content = content };
         }
+    }
+
+    private sealed class RefreshGate
+    {
+        public TaskCompletionSource Started { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        public TaskCompletionSource Release { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
     }
 }

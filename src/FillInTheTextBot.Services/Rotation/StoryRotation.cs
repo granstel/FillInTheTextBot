@@ -19,6 +19,17 @@ namespace FillInTheTextBot.Services.Rotation
 
         private readonly ConcurrentDictionary<int, DateTimeOffset> _unavailableUntil = new();
 
+        internal string GetWelcomeStoryEvent()
+        {
+            if (store.Snapshot?.WelcomeCampaign is not { } campaign)
+            {
+                return null;
+            }
+
+            var today = StoryComputations.ToMoscowDate(time.GetUtcNow());
+            return RotationCampaign.IsActive(today, campaign.From, campaign.To, campaign.IsYearly) ? campaign.TextKey : null;
+        }
+
         /// <summary>null — ротация ещё не загружена.</summary>
         public RotationState GetState(string serialized, int legacyIndex)
         {
@@ -180,7 +191,7 @@ namespace FillInTheTextBot.Services.Rotation
         /// <summary>Первая непройденная история активной кампании; кампании — в порядке файла.</summary>
         private int? SelectFromCampaigns(RotationSnapshot snapshot, RotationState state, DateTime today)
         {
-            foreach (var campaign in snapshot.Rules.Campaigns.Where(campaign => campaign.IsActive(today)))
+            foreach (var campaign in snapshot.Rules.Campaigns.Where(campaign => !campaign.Welcome && campaign.IsActive(today)))
             {
                 var fresh = RotationRules.ToNumbers(campaign.Texts, snapshot.Catalog)
                     .Where(number => !state.IsDone(number) && IsAvailable(number))
@@ -207,7 +218,7 @@ namespace FillInTheTextBot.Services.Rotation
             var followers = snapshot.Rules.Chains.SelectMany(chain => chain.Skip(1));
 
             var seasonal = snapshot.Rules.Campaigns
-                .Where(campaign => campaign.HideOutside && !campaign.IsActive(today))
+                .Where(campaign => !campaign.Welcome && campaign.HideOutside && !campaign.IsActive(today))
                 .SelectMany(campaign => campaign.Texts);
 
             var excluded = RotationRules.ToNumbers(followers.Concat(seasonal), snapshot.Catalog).ToHashSet();

@@ -60,6 +60,40 @@ namespace FillInTheTextBot.Services.Tests.Rotation
             Assert.That(rules.Validate(_catalog), Is.Empty);
         }
 
+        [TestCase("[\"text-34-1\"]", 0)]
+        [TestCase("[\"text-34-2\"]", 1)]
+        [TestCase("[\"text-99\"]", 1)]
+        [TestCase("[\"text-1\", \"text-2\"]", 1)]
+        [TestCase("[]", 1)]
+        public void Validate_WelcomeCampaign_RequiresOneKnownEntryEvent(string texts, int expectedErrors)
+        {
+            var rules = RotationRules.Parse($$"""
+                {
+                  "campaigns": [
+                    { "id": "welcome", "from": "2026-12-01", "to": "2026-12-03", "texts": {{texts}}, "welcome": true }
+                  ]
+                }
+                """);
+
+            Assert.That(rules.Campaigns[0].Welcome, Is.True);
+            Assert.That(rules.Validate(_catalog), Has.Count.EqualTo(expectedErrors));
+        }
+
+        [Test]
+        public void Validate_MultipleWelcomeCampaigns_Error()
+        {
+            var rules = RotationRules.Parse("""
+                {
+                  "campaigns": [
+                    { "id": "welcome", "from": "2026-12-01", "to": "2026-12-03", "texts": ["text-1"], "welcome": true },
+                    { "id": "second", "from": "2026-12-04", "to": "2026-12-06", "texts": ["text-2"], "welcome": true }
+                  ]
+                }
+                """);
+
+            Assert.That(rules.Validate(_catalog), Has.Count.EqualTo(1));
+        }
+
         [Test]
         public void Validate_ValidRules_NoErrors()
         {

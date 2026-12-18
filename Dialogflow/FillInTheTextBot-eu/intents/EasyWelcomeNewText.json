@@ -1,0 +1,122 @@
+{
+  "id": "35a57f6c-7190-4256-b2d5-107d8f2653e1",
+  "name": "EasyWelcomeNewText",
+  "auto": true,
+  "contexts": [
+    "olduser"
+  ],
+  "responses": [
+    {
+      "resetContexts": false,
+      "action": "",
+      "affectedContexts": [
+        {
+          "name": "EasyWelcome-followup",
+          "lifespan": 2
+        },
+        {
+          "name": "welcome-new-text",
+          "lifespan": 2
+        }
+      ],
+      "parameters": [
+        {
+          "id": "56247976-857b-44c7-9003-704859675154",
+          "name": "textKey",
+          "required": false,
+          "dataType": "@sys.any",
+          "value": "#EasyWelcomeNewText.textKey",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "e67709da-f37a-4492-ac2f-346a41c8c402",
+          "name": "sberEmotion",
+          "required": false,
+          "dataType": "@sys.any",
+          "value": "radost",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        }
+      ],
+      "messages": [
+        {
+          "type": "2",
+          "platform": "telegram",
+          "title": "",
+          "replies": [
+            "Конечно!",
+            "Список историй",
+            "Длинные истории",
+            "Выход"
+          ],
+          "textToSpeech": "",
+          "lang": "ru",
+          "condition": ""
+        },
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "ru",
+          "speech": [
+            "Настало время занимательных историй! Давай сочиним что-нибудь новенькое?",
+            "И вот пришло время занимательных историй! Сочиним что-нибудь новенькое?",
+            "Пришла пора умопомрачительных повествований! Давай сочиним кое-что новенькое?"
+          ],
+          "condition": ""
+        },
+        {
+          "type": "4",
+          "title": "",
+          "payload": {
+            "Yandex": {
+              "Buttons": [
+                {
+                  "Url": "https://vk.com/fillinthetextbot",
+                  "Text": "Узнать, что новенького",
+                  "IsQuickReply": false
+                }
+              ]
+            },
+            "Marusia": {
+              "Buttons": [
+                {
+                  "Text": "Узнать, что новенького",
+                  "Url": "https://vk.com/fillinthetextbot",
+                  "IsQuickReply": false
+                }
+              ]
+            }
+          },
+          "textToSpeech": "",
+          "lang": "ru",
+          "condition": ""
+        }
+      ],
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": false,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": false,
+  "events": [
+    {
+      "name": "EasyWelcomeNewText"
+    }
+  ],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}
