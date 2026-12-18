@@ -20,6 +20,18 @@ namespace FillInTheTextBot.Services.Rotation
         ILogger<RotationRefreshService> log) : BackgroundService
     {
         private const string CacheKey = "rotation:sources";
+        private readonly SemaphoreSlim _refreshSignal = new(0, 1);
+
+        public void RequestRefresh()
+        {
+            lock (_refreshSignal)
+            {
+                if (_refreshSignal.CurrentCount == 0)
+                {
+                    _refreshSignal.Release();
+                }
+            }
+        }
 
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
@@ -31,7 +43,7 @@ namespace FillInTheTextBot.Services.Rotation
             {
                 await RefreshAsync(stoppingToken);
 
-                await Task.Delay(interval, stoppingToken);
+                await _refreshSignal.WaitAsync(interval, stoppingToken);
             }
         }
 
