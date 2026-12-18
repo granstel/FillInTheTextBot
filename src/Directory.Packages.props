@@ -13,7 +13,7 @@
   <ItemGroup Label="Dialogflow и Redis">
     <PackageVersion Include="Google.Cloud.Dialogflow.V2" Version="4.34.0" />
     <PackageVersion Include="Grpc.AspNetCore" Version="2.85.0" />
-    <PackageVersion Include="GranSteL.Helpers.Redis" Version="2.0.1" />
+    <PackageVersion Include="GranSteL.Helpers.Redis" Version="2.0.2" />
     <PackageVersion Include="GranSteL.Tools.ScopeSelector" Version="1.0.0" />
     <PackageVersion Include="StackExchange.Redis" Version="3.5.0" />
   </ItemGroup>
