@@ -89,6 +89,11 @@ namespace FillInTheTextBot.Services.Rotation
                 return;
             }
 
+            if (Campaigns.Count(campaign => campaign?.Welcome == true) > 1)
+            {
+                errors.Add($"{nameof(Campaigns)}: для приветствия нужна одна кампания");
+            }
+
             var ids = new HashSet<string>();
 
             foreach (var campaign in Campaigns)
@@ -113,7 +118,11 @@ namespace FillInTheTextBot.Services.Rotation
                     errors.Add($"{name}: даты должны быть MM-DD или YYYY-MM-DD в одном формате, from не позже to");
                 }
 
-                if (campaign.Texts?.Length == 0)
+                if (campaign.Welcome && campaign.Texts is { Length: not 1 })
+                {
+                    errors.Add($"{name}: для приветствия нужна одна история");
+                }
+                else if (campaign.Texts?.Length == 0)
                 {
                     errors.Add($"{name}: нет историй");
                 }

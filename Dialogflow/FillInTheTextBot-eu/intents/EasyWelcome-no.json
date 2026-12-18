@@ -5,13 +5,19 @@
   "name": "EasyWelcome-no",
   "auto": true,
   "contexts": [
-    "EasyWelcome-followup"
+    "EasyWelcome-followup",
+    "welcome-new-text"
   ],
   "responses": [
     {
       "resetContexts": false,
       "action": "GetText",
-      "affectedContexts": [],
+      "affectedContexts": [
+        {
+          "name": "welcome-new-text",
+          "lifespan": 0
+        }
+      ],
       "parameters": [],
       "messages": [
         {

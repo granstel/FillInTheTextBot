@@ -4,7 +4,7 @@ using System.Globalization;
 namespace FillInTheTextBot.Services.Rotation
 {
     /// <summary>
-    /// Пока кампания активна, её истории идут в начале каждого круга.
+    /// Кампания ротации или предложение истории при приветствии.
     /// Даты включительно: MM-DD — ежегодно (в том числе через Новый год), YYYY-MM-DD — разово.
     /// </summary>
     public sealed class RotationCampaign
@@ -19,6 +19,9 @@ namespace FillInTheTextBot.Services.Rotation
         public string From { get; set; }
 
         public string To { get; set; }
+
+        /// <summary>Кампания действует только при приветствии вернувшегося игрока.</summary>
+        public bool Welcome { get; set; }
 
         /// <summary>false — порядок как в <see cref="Texts"/>, true — случайный на каждом круге.</summary>
         public bool Shuffle { get; set; }
@@ -35,6 +38,11 @@ namespace FillInTheTextBot.Services.Rotation
                 return false;
             }
 
+            return IsActive(today, from, to, isYearly);
+        }
+
+        internal static bool IsActive(DateTime today, DateTime from, DateTime to, bool isYearly)
+        {
             if (!isYearly)
             {
                 return from <= today.Date && today.Date <= to;

@@ -6,6 +6,8 @@ using Google.Cloud.Dialogflow.V2;
 using Grpc.Core;
 using System.Linq;
 using FillInTheTextBot.Services.Configuration;
+using FillInTheTextBot.Services.Rotation;
+using Google.Protobuf.WellKnownTypes;
 using GranSteL.Tools.ScopeSelector;
 using InternalModels = FillInTheTextBot.Models;
 using FillInTheTextBot.Services.Mapping;
@@ -22,6 +24,7 @@ namespace FillInTheTextBot.Services
 
         private const string WelcomeEventName = "Welcome";
         private const string EasyWelcomeEventName = "EasyWelcome";
+        private const string EasyWelcomeNewTextEventName = "EasyWelcomeNewText";
         private const string ErrorEventName = "Error";
 
         private const int MaximumRequestTextLength = 25;
@@ -34,15 +37,18 @@ namespace FillInTheTextBot.Services
 
         private readonly ScopesSelector<SessionsClient> _sessionsClientSelector;
         private readonly ScopesSelector<ContextsClient> _contextsClientSelector;
+        private readonly StoryRotation _storyRotation;
 
         private readonly Dictionary<InternalModels.Source, Func<InternalModels.Request, string, EventInput>> _eventResolvers;
 
         public DialogflowService(
             ScopesSelector<SessionsClient> sessionsClientSelector,
-            ScopesSelector<ContextsClient> contextsClientSelector)
+            ScopesSelector<ContextsClient> contextsClientSelector,
+            StoryRotation storyRotation)
         {
             _sessionsClientSelector = sessionsClientSelector;
             _contextsClientSelector = contextsClientSelector;
+            _storyRotation = storyRotation;
 
             _eventResolvers = new Dictionary<InternalModels.Source, Func<InternalModels.Request, string, EventInput>>
             {
@@ -190,26 +196,25 @@ namespace FillInTheTextBot.Services
                 var session = CreateSession(projectId, region, request.SessionId);
 
                 var eventInput = ResolveEvent(request, languageCode);
-
-                var text = request.Text;
-
-                if (text?.Length > MaximumRequestTextLength)
-                {
-                    text = request.Text.Substring(0, MaximumRequestTextLength);
-                }
-
-                var query = new QueryInput
-                {
-                    Text = new TextInput
-                    {
-                        Text = text ?? string.Empty,
-                        LanguageCode = languageCode
-                    }
-                };
+                var query = new QueryInput();
 
                 if (eventInput != null)
                 {
                     query.Event = eventInput;
+                }
+                else
+                {
+                    var text = request.Text;
+                    if (text?.Length > MaximumRequestTextLength)
+                    {
+                        text = text.Substring(0, MaximumRequestTextLength);
+                    }
+
+                    query.Text = new TextInput
+                    {
+                        Text = text ?? string.Empty,
+                        LanguageCode = languageCode
+                    };
                 }
 
                 var intentRequest = new DetectIntentRequest
@@ -239,9 +244,9 @@ namespace FillInTheTextBot.Services
 
                 var sourceMessenger = request?.Source;
 
-                if (sourceMessenger != null && _eventResolvers.ContainsKey(sourceMessenger.Value))
+                if (sourceMessenger != null && _eventResolvers.TryGetValue(sourceMessenger.Value, out var resolver))
                 {
-                    result = _eventResolvers[sourceMessenger.Value].Invoke(request, languageCode);
+                    result = resolver(request, languageCode);
                 }
                 else
                 {
@@ -267,7 +272,8 @@ namespace FillInTheTextBot.Services
                     eventName = splitted.LastOrDefault();
                 }
 
-                if (!string.IsNullOrEmpty(eventName))
+                if (!string.IsNullOrEmpty(eventName)
+                    && !string.Equals(eventName, EasyWelcomeNewTextEventName, StringComparison.OrdinalIgnoreCase))
                 {
                     result = GetEvent(eventName, languageCode);
                 }
@@ -296,7 +302,7 @@ namespace FillInTheTextBot.Services
                 {
                     if (request.IsOldUser)
                     {
-                        result = GetEvent(EasyWelcomeEventName, languageCode);
+                        result = GetReturningUserWelcome(request, languageCode);
                     }
                     else
                     {
@@ -310,6 +316,19 @@ namespace FillInTheTextBot.Services
 
                 return result;
             }
+        }
+
+        private EventInput GetReturningUserWelcome(InternalModels.Request request, string languageCode)
+        {
+            var textKey = request.NewSession == true ? _storyRotation.GetWelcomeStoryEvent() : null;
+            if (textKey is null)
+            {
+                return GetEvent(EasyWelcomeEventName, languageCode);
+            }
+
+            var welcome = GetEvent(EasyWelcomeNewTextEventName, languageCode);
+            welcome.Parameters = new Struct { Fields = { ["textKey"] = Value.ForString(textKey) } };
+            return welcome;
         }
 
         private SessionName CreateSession(string projectId, string locationId, string sessionId)
