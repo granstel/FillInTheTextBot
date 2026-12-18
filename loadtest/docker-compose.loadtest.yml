@@ -9,7 +9,7 @@
 services:
 
   redis:
-    image: redis:8.12.1-alpine
+    image: redis:8.12.2-alpine
     command: ["redis-server", "--save", "", "--appendonly", "no"]
 
   dialogflow-emulator:
