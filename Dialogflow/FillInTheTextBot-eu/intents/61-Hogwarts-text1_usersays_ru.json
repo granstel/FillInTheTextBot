@@ -1,0 +1,752 @@
+[
+  {
+    "id": "51017916-c0da-4f95-ad1c-96c78dfc72f5",
+    "data": [
+      {
+        "text": "Саша",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "name"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "82b0b79f-9c27-411b-8e46-8155e5a4d369",
+    "data": [
+      {
+        "text": "Миша",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "name"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "b326e62f-3778-49ac-a4ec-f207099edef3",
+    "data": [
+      {
+        "text": "Оля",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "name"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "adb8df53-49ce-405d-9dbe-474519370951",
+    "data": [
+      {
+        "text": "Даша",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "name"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "cddf9690-fc90-49fb-94fb-60e2defa8539",
+    "data": [
+      {
+        "text": "Антон",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "name"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "edb0e81e-d01e-4a5c-a87d-ee643d70d6fc",
+    "data": [
+      {
+        "text": "Алиса",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "name"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "5fc3fabd-dbb0-43e8-aa32-3fbc7ba8cd14",
+    "data": [
+      {
+        "text": "Илья",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "name"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "cffff2f0-7ea7-4354-a64d-3d8c49c58c1c",
+    "data": [
+      {
+        "text": "Вика",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "name"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "10476961-0b24-4849-93d2-9fdf500baf0f",
+    "data": [
+      {
+        "text": "Лев",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "name"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "1b9f6646-2136-44f0-a465-65d8506e8563",
+    "data": [
+      {
+        "text": "Соня",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "name"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "f7cc089f-e341-4471-8dad-ddcc1877d33d",
+    "data": [
+      {
+        "text": "пряник",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "food"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "0635a67d-8471-43dc-b709-9ad79cb4b69a",
+    "data": [
+      {
+        "text": "банан",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "food"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "d23295cb-8c95-4acd-b7c8-ed5ff9201b2f",
+    "data": [
+      {
+        "text": "бутерброд",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "food"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "aa0e6241-5a7a-419e-98d7-719118944766",
+    "data": [
+      {
+        "text": "батон",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "food"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "a6c3cee3-5bc0-41ff-9eef-c08c6327485c",
+    "data": [
+      {
+        "text": "сыр",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "food"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "eb7bddbc-afba-48d9-8eb9-e1426f310387",
+    "data": [
+      {
+        "text": "арбуз",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "food"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "007e4957-f7bb-4920-af43-74530ad778f2",
+    "data": [
+      {
+        "text": "пирог",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "food"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "10f91afe-57cb-4e23-90f0-a8c65ab4ed31",
+    "data": [
+      {
+        "text": "шоколад",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "food"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "b077e9fd-c603-46e8-8629-e0bce62d88a1",
+    "data": [
+      {
+        "text": "огурец",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "food"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "38a5fb0d-8670-401d-a945-6ec0a1307ead",
+    "data": [
+      {
+        "text": "бублик",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "food"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "38baf470-1b84-44c9-a069-8799eb7af64e",
+    "data": [
+      {
+        "text": "кабачок",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "veg"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "bc0742a5-349c-4c4c-8028-7a749c1e8533",
+    "data": [
+      {
+        "text": "морковь",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "veg"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "b3d188be-85eb-47fb-bf10-a743f4601ce0",
+    "data": [
+      {
+        "text": "картошка",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "veg"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "21e820fe-706d-4f99-9a50-c7be0f63b959",
+    "data": [
+      {
+        "text": "тыква",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "veg"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "408b1066-0815-43f7-87e3-45fd8d92159e",
+    "data": [
+      {
+        "text": "свёкла",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "veg"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "152e3ae2-16f3-43dd-9ead-4a3beb50f513",
+    "data": [
+      {
+        "text": "капуста",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "veg"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "e3d3d3c5-5c91-440b-b8f8-1105299dad3a",
+    "data": [
+      {
+        "text": "баклажан",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "veg"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "0a2375a3-9b7d-4931-8baf-9bb19b5dedc8",
+    "data": [
+      {
+        "text": "помидор",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "veg"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "8d936876-9f82-4d04-85cf-ca6a0f72024c",
+    "data": [
+      {
+        "text": "редиска",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "veg"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "115d7810-8bad-4397-af00-a64a1be915aa",
+    "data": [
+      {
+        "text": "лук",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "veg"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "91050f98-2278-4e65-8802-084d414c0e77",
+    "data": [
+      {
+        "text": "101",
+        "userDefined": true,
+        "meta": "@sys.number",
+        "alias": "number"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "03e582bf-69cf-4481-a1d1-948696448937",
+    "data": [
+      {
+        "text": "120",
+        "userDefined": true,
+        "meta": "@sys.number",
+        "alias": "number"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "ec4ef040-2d26-42ea-a5de-55087c9ca1ab",
+    "data": [
+      {
+        "text": "234",
+        "userDefined": true,
+        "meta": "@sys.number",
+        "alias": "number"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "5c70a6d4-0207-46fc-8e30-99d321c4723a",
+    "data": [
+      {
+        "text": "309",
+        "userDefined": true,
+        "meta": "@sys.number",
+        "alias": "number"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "fdd0cfab-c01a-4446-abe1-e4f7dde25ba5",
+    "data": [
+      {
+        "text": "500",
+        "userDefined": true,
+        "meta": "@sys.number",
+        "alias": "number"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "65a2e5c1-8ee2-4ac7-bf5b-d7f639b89152",
+    "data": [
+      {
+        "text": "777",
+        "userDefined": true,
+        "meta": "@sys.number",
+        "alias": "number"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "4e75dec8-ca5f-485b-b494-b2a9086e1f96",
+    "data": [
+      {
+        "text": "900",
+        "userDefined": true,
+        "meta": "@sys.number",
+        "alias": "number"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "a46a5352-76ea-4201-a76f-394e1055fd2c",
+    "data": [
+      {
+        "text": "1000",
+        "userDefined": true,
+        "meta": "@sys.number",
+        "alias": "number"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "cae885c4-d31a-49c3-845d-caa8eff258c4",
+    "data": [
+      {
+        "text": "1234",
+        "userDefined": true,
+        "meta": "@sys.number",
+        "alias": "number"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "4cb1c156-48f5-41e2-95c6-4d188aaf3044",
+    "data": [
+      {
+        "text": "2000",
+        "userDefined": true,
+        "meta": "@sys.number",
+        "alias": "number"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "013bd8d3-408a-49c9-afd3-ba3f39660350",
+    "data": [
+      {
+        "text": "волк",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "animal"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "54930a1d-f5b4-4d16-a05c-c4b53505665e",
+    "data": [
+      {
+        "text": "ёж",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "animal"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "cc500946-d881-47da-b492-ae9e554b3963",
+    "data": [
+      {
+        "text": "тигр",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "animal"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "eb2e2d3c-49bb-4010-afcf-1ecc41dc79fb",
+    "data": [
+      {
+        "text": "кошка",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "animal"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "c255d50f-1904-4f1d-8ad8-224fc6fa3b5c",
+    "data": [
+      {
+        "text": "заяц",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "animal"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "b929b0b6-dc10-4efc-99e5-3a6b2473237c",
+    "data": [
+      {
+        "text": "собака",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "animal"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "a9e8484f-7aca-4a4a-90cc-d8579c4ab19c",
+    "data": [
+      {
+        "text": "сова",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "animal"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "fe3769a9-cb67-4799-a534-9bd7a24065c1",
+    "data": [
+      {
+        "text": "морская свинка",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "animal"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "c9581f9a-3934-4dc6-90ef-f347ff9bc7ff",
+    "data": [
+      {
+        "text": "енот",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "animal"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "03d28646-8ffd-4931-9103-bbc2a162b8d8",
+    "data": [
+      {
+        "text": "пони",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "animal"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  }
+]

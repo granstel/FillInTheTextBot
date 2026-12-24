@@ -1,0 +1,784 @@
+[
+  {
+    "id": "4ba284ce-61a6-4495-9a49-ac9b49f2e190",
+    "data": [
+      {
+        "text": "мыть посуду",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "dislike"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "e4621e5c-5350-4264-acdb-c56780c5c8c2",
+    "data": [
+      {
+        "text": "вставать рано",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "dislike"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "48a5f166-7199-4dc1-9878-1c2cf20dcd29",
+    "data": [
+      {
+        "text": "делать уроки",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "dislike"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "c31577c6-bd0d-49d7-bd4d-81cc9b22c292",
+    "data": [
+      {
+        "text": "убираться",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "dislike"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "85f1d2a5-746b-46a1-99b9-4cf80f4db50e",
+    "data": [
+      {
+        "text": "бегать",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "dislike"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "f487433e-d151-443e-817c-0369efa56cde",
+    "data": [
+      {
+        "text": "чистить картошку",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "dislike"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "3568b7d1-fd48-488a-b47d-dd81c0ea700d",
+    "data": [
+      {
+        "text": "мыть полы",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "dislike"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "21eb3039-e16b-4516-be2e-6e0de7bca5c4",
+    "data": [
+      {
+        "text": "писать диктанты",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "dislike"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "f46a77c6-b31c-4204-ba5f-a91b658563e4",
+    "data": [
+      {
+        "text": "ждать",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "dislike"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "5990b08b-8793-4abb-919f-b3982c5be665",
+    "data": [
+      {
+        "text": "выносить мусор",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "dislike"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "391193b9-0d34-4add-bbd7-42ff723ea81e",
+    "data": [
+      {
+        "text": "налево",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "direction"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "8251c9e7-c4c3-4f71-b7b1-0055c1fdea0a",
+    "data": [
+      {
+        "text": "выбираю ",
+        "userDefined": false
+      },
+      {
+        "text": "налево",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "direction"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "025b8ae9-d831-4405-9f4e-2542fdad6e2b",
+    "data": [
+      {
+        "text": "давай ",
+        "userDefined": false
+      },
+      {
+        "text": "налево",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "direction"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "20e39c6e-63c5-4794-8d5b-1ddb9324c03e",
+    "data": [
+      {
+        "text": "повернуть ",
+        "userDefined": false
+      },
+      {
+        "text": "налево",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "direction"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "9bd11278-9683-4ff2-bf50-d7f5770ad7b5",
+    "data": [
+      {
+        "text": "пойдём ",
+        "userDefined": false
+      },
+      {
+        "text": "налево",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "direction"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "76f7e528-6ad7-4217-acab-29402ec04acc",
+    "data": [
+      {
+        "text": "направо",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "direction"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "a6fb2ff5-c38b-40b8-bcf2-96f25da1d0da",
+    "data": [
+      {
+        "text": "выбираю ",
+        "userDefined": false
+      },
+      {
+        "text": "направо",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "direction"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "861fd018-6044-4299-84e2-42229c67f357",
+    "data": [
+      {
+        "text": "давай ",
+        "userDefined": false
+      },
+      {
+        "text": "направо",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "direction"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "d5473435-384d-45d5-aefb-e75d2fbdb492",
+    "data": [
+      {
+        "text": "повернуть ",
+        "userDefined": false
+      },
+      {
+        "text": "направо",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "direction"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "5743a088-5384-4132-ab05-dca9ff223c84",
+    "data": [
+      {
+        "text": "пойдём ",
+        "userDefined": false
+      },
+      {
+        "text": "направо",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "direction"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "3aab6efd-005b-428e-9ef5-4ada76b65edd",
+    "data": [
+      {
+        "text": "вальс",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "dance"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "59bd19d8-c629-4df9-bcb3-51d5f29cbf78",
+    "data": [
+      {
+        "text": "танго",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "dance"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "325c75f6-9fdd-44c3-9b6a-9b8715657744",
+    "data": [
+      {
+        "text": "полька",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "dance"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "2ed367f2-d9e2-4ba4-82a4-5abdceb98dba",
+    "data": [
+      {
+        "text": "румба",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "dance"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "0ebdcdac-c9e3-49ab-92a9-0e806240df87",
+    "data": [
+      {
+        "text": "чечётка",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "dance"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "1a77a0df-6a1d-493b-b625-f510e534f5ea",
+    "data": [
+      {
+        "text": "лезгинка",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "dance"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "3f9cd7f2-9cdd-4e3c-946c-43d4f9520148",
+    "data": [
+      {
+        "text": "самба",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "dance"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "807f087a-cb37-43ff-a589-d3f6ba87d5a3",
+    "data": [
+      {
+        "text": "фокстрот",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "dance"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "d8bb98d3-6078-4794-8c74-d29f67811a3f",
+    "data": [
+      {
+        "text": "хоровод",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "dance"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "44ade8c8-bf7b-423e-a266-6388139f0901",
+    "data": [
+      {
+        "text": "брейк-данс",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "dance"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "a21972d5-f724-4497-96b5-e3b46890407e",
+    "data": [
+      {
+        "text": "Кино",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "band"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "c6fd71ae-c05f-4b2f-8b70-a64b559d8bea",
+    "data": [
+      {
+        "text": "Король и Шут",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "band"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "b8dfbc26-197d-4eb3-b493-0908b0f75851",
+    "data": [
+      {
+        "text": "Руки Вверх",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "band"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "3d5f97b1-8603-43fc-9e40-4d516b905b74",
+    "data": [
+      {
+        "text": "Ария",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "band"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "6504b8a6-bf13-4619-86db-37ac5262d690",
+    "data": [
+      {
+        "text": "Мумий Тролль",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "band"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "6d56dab4-814b-4692-bd72-3de96dcf4c54",
+    "data": [
+      {
+        "text": "Би-2",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "band"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "9f1cdded-becd-461f-90f4-0bcfaa0f4ea7",
+    "data": [
+      {
+        "text": "Imagine Dragons",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "band"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "79ac1f8b-517e-4038-8c5a-1045097e001c",
+    "data": [
+      {
+        "text": "Мельница",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "band"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "c8ce1233-ef37-408b-9022-f719a68dd376",
+    "data": [
+      {
+        "text": "Queen",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "band"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "0b1f8668-ec37-4562-8279-5dcb36444391",
+    "data": [
+      {
+        "text": "Звери",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "band"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "6e127e30-0e4e-4511-83e2-aa7557fbd92b",
+    "data": [
+      {
+        "text": "лиса",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "animal2"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "25a3423b-f948-4651-871f-f52dd546ac50",
+    "data": [
+      {
+        "text": "рысь",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "animal2"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "54f61a93-5101-4ff0-ad86-723c6e6f33d3",
+    "data": [
+      {
+        "text": "кабан",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "animal2"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "fbfc98e9-02f9-4bfb-a30e-a70ca1d805e8",
+    "data": [
+      {
+        "text": "пантера",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "animal2"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "eb4eb612-7893-45d3-86a5-65e3353ab369",
+    "data": [
+      {
+        "text": "медведь",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "animal2"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "bd8cb2ef-a95f-497b-b5f3-3a00dd708f53",
+    "data": [
+      {
+        "text": "пума",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "animal2"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "16fc3816-37bb-49b7-9275-c89ebfa08e5e",
+    "data": [
+      {
+        "text": "волк",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "animal2"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "e58a9018-85f4-49d9-83d8-91eef5fc4e29",
+    "data": [
+      {
+        "text": "тигр",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "animal2"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "b82dd2ca-2c6d-49a1-863a-4d6b8af336ed",
+    "data": [
+      {
+        "text": "кенгуру",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "animal2"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "bc7b3e0b-09a9-483f-ba1a-316f62da4e9a",
+    "data": [
+      {
+        "text": "львица",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "animal2"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  }
+]
