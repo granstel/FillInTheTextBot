@@ -1,0 +1,302 @@
+[
+  {
+    "id": "e79ef023-7e55-4e12-a661-a3d2b051d55c",
+    "data": [
+      {
+        "text": "велосипед",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "gift"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "82191a5d-459b-452d-b260-bcc05216613f",
+    "data": [
+      {
+        "text": "новый телефон",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "gift"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "57e17724-8505-4055-a350-3b3500cabcfc",
+    "data": [
+      {
+        "text": "котёнка",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "gift"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "19849a49-401b-4347-a5c9-00c21f2c8447",
+    "data": [
+      {
+        "text": "щенка",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "gift"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "52eaa242-4d03-4b1d-a12a-138d47b3c6ad",
+    "data": [
+      {
+        "text": "книгу",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "gift"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "9be30f6e-da4d-435e-a5e0-a7e9b4c8c048",
+    "data": [
+      {
+        "text": "конструктор",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "gift"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "09296d45-eae7-4d3c-9eab-0205349e0e58",
+    "data": [
+      {
+        "text": "волшебную палочку",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "gift"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "0a39a2dd-cf78-4c2f-9302-683b51a49a5d",
+    "data": [
+      {
+        "text": "самокат",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "gift"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "fce4e4b6-f7ff-48bb-a3c1-2473e4c9da08",
+    "data": [
+      {
+        "text": "путешествие",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "gift"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "01355672-7052-4794-9163-4055ff10d18a",
+    "data": [
+      {
+        "text": "билет на концерт",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "gift"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "f16bf20b-72b2-4dbf-8642-5ca49f2acd24",
+    "data": [
+      {
+        "text": "1",
+        "userDefined": true,
+        "meta": "@sys.number",
+        "alias": "points"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "18013689-f59c-4c2c-8579-062a72c99328",
+    "data": [
+      {
+        "text": "7",
+        "userDefined": true,
+        "meta": "@sys.number",
+        "alias": "points"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "965bc60d-18d5-436a-ba5e-a7eb77f2d24c",
+    "data": [
+      {
+        "text": "42",
+        "userDefined": true,
+        "meta": "@sys.number",
+        "alias": "points"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "7a36a02b-aab6-417d-84be-43e0b7135000",
+    "data": [
+      {
+        "text": "100",
+        "userDefined": true,
+        "meta": "@sys.number",
+        "alias": "points"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "611f289e-6c0a-49ba-887b-bc23de044adf",
+    "data": [
+      {
+        "text": "250",
+        "userDefined": true,
+        "meta": "@sys.number",
+        "alias": "points"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "ea30a88c-0784-4e78-8c54-e8b40b03048c",
+    "data": [
+      {
+        "text": "999",
+        "userDefined": true,
+        "meta": "@sys.number",
+        "alias": "points"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "f22c13ff-797d-4f9f-9376-d6762339d59a",
+    "data": [
+      {
+        "text": "5000",
+        "userDefined": true,
+        "meta": "@sys.number",
+        "alias": "points"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "51035a57-52e4-4a9c-978e-deec7bbbedf2",
+    "data": [
+      {
+        "text": "12345",
+        "userDefined": true,
+        "meta": "@sys.number",
+        "alias": "points"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "292026c1-72b9-4daf-b0e8-72d555f96e0c",
+    "data": [
+      {
+        "text": "500000",
+        "userDefined": true,
+        "meta": "@sys.number",
+        "alias": "points"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "c7c33619-7934-4d6c-bfd8-e02e3cfad738",
+    "data": [
+      {
+        "text": "1000000",
+        "userDefined": true,
+        "meta": "@sys.number",
+        "alias": "points"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  }
+]

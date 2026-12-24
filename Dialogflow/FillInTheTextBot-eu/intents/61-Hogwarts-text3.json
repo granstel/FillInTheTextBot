@@ -1,0 +1,150 @@
+{
+  "id": "6f9589f0-5f0e-4eb2-9e01-0a77fb53557b",
+  "parentId": "ac006efd-5072-4934-819d-8249d5e5e3df",
+  "rootParentId": "d291c001-eaf2-4136-853f-cbd2ef4cf12a",
+  "name": "61-Hogwarts-text3",
+  "auto": true,
+  "contexts": [
+    "text-61-3"
+  ],
+  "responses": [
+    {
+      "resetContexts": false,
+      "action": "saveToRepeat",
+      "affectedContexts": [
+        {
+          "name": "text-61-3",
+          "lifespan": 0
+        },
+        {
+          "name": "text-61",
+          "lifespan": 0
+        },
+        {
+          "name": "multipart-text",
+          "lifespan": 0
+        }
+      ],
+      "parameters": [
+        {
+          "id": "5d362025-ab64-4cca-84c1-19d4fb80492a",
+          "name": "gift",
+          "required": true,
+          "dataType": "@sys.any",
+          "value": "$gift",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "Что бы тебе хотелось получить в подарок?"
+            },
+            {
+              "lang": "ru",
+              "value": "О каком подарке ты мечтаешь?"
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "d7bf40e7-fb6a-4d61-b22f-8b2195f1c338",
+          "name": "points",
+          "required": true,
+          "dataType": "@sys.number",
+          "value": "$points",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "И последний вопрос — сколько будет 300 плюс 94?"
+            },
+            {
+              "lang": "ru",
+              "value": "И напоследок — сколько будет 400 минус 6?"
+            },
+            {
+              "lang": "ru",
+              "value": "И последний вопрос — сколько будет 390 плюс 4?"
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        }
+      ],
+      "messages": [
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "ru",
+          "speech": [
+            "«Попалась!» — кричишь ты.\r\n«Тише! — шепчет Шляпа. — У меня отпуск, первый за тысячу лет».\r\n«Заберите её, — стонет Снегг нараспев. — Мне уже пять минут весело. Это невыносимо!»\r\nШляпа ставит условие: «Вернусь, если получу подарок мечты: $gift». Ты рассказываешь об этом Дамблдору, и он тут же соглашается.\r\nВернувшись, довольная Шляпа отправляет всех первокурсников по четырём старым добрым факультетам и извиняется за «#text-61.veg». А твой питомец — #text-61.animal — тем временем таскает еду со стола.\r\nЗа подвиг Дамблдор присуждает тебе баллы: $points. А Шляпа поёт ту самую знаменитую песню группы «#text-61.band».\r\nГоворят, Снегг до сих пор напевает её слова у себя в подземельях.\r\nПо-моему, волшебно получилось! Сочиним ещё что-нибудь?"
+          ],
+          "condition": ""
+        },
+        {
+          "type": "4",
+          "title": "",
+          "payload": {
+            "Default": {
+              "Buttons": [
+                {
+                  "Text": "Да!",
+                  "IsQuickReply": true
+                }
+              ]
+            },
+            "Sber": {
+              "Buttons": [
+                {
+                  "Text": "Оценить историю",
+                  "IsQuickReply": true
+                }
+              ]
+            },
+            "Yandex": {
+              "Buttons": [
+                {
+                  "Text": "Оценить историю",
+                  "Url": "https://dialogs.yandex.ru/store/skills/12ef2083-sochinyal",
+                  "IsQuickReply": false
+                }
+              ]
+            },
+            "Marusia": {
+              "Buttons": [
+                {
+                  "Text": "Поблагодарить разработчиков",
+                  "Url": "https://vk.com/im?sel\u003d-201360423",
+                  "IsQuickReply": false
+                }
+              ]
+            }
+          },
+          "textToSpeech": "",
+          "lang": "ru",
+          "condition": ""
+        }
+      ],
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": false,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": false,
+  "events": [
+    {
+      "name": "text-61-3"
+    }
+  ],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}

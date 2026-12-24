@@ -1,0 +1,235 @@
+{
+  "id": "e7d5443b-ef3a-45c5-b076-5a97030d02d9",
+  "parentId": "ac006efd-5072-4934-819d-8249d5e5e3df",
+  "rootParentId": "d291c001-eaf2-4136-853f-cbd2ef4cf12a",
+  "name": "61-Hogwarts-text1",
+  "auto": true,
+  "contexts": [
+    "text-61-1"
+  ],
+  "responses": [
+    {
+      "resetContexts": false,
+      "action": "saveToRepeat",
+      "affectedContexts": [
+        {
+          "name": "text-61-1",
+          "lifespan": 0
+        },
+        {
+          "name": "text-61",
+          "lifespan": 50
+        },
+        {
+          "name": "multipart-text",
+          "lifespan": 2
+        }
+      ],
+      "parameters": [
+        {
+          "id": "8762cf1a-069c-455d-9a08-68dd9200ec99",
+          "name": "text-name",
+          "required": false,
+          "dataType": "@sys.any",
+          "value": "про Хогвартс. Эта история состоит из трёх частей, начнём с первой.",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "aa0df9e1-8b40-428c-9951-c72543809486",
+          "name": "textKey",
+          "required": false,
+          "dataType": "@sys.any",
+          "value": "text-61-2",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "5947874a-74ac-46be-9c71-d6664dcb872f",
+          "name": "name",
+          "required": true,
+          "dataType": "@sys.any",
+          "value": "$name",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "Для начала назови своё имя"
+            },
+            {
+              "lang": "ru",
+              "value": "Сначала скажи, как тебя зовут"
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "0d888a5b-1209-4305-84a0-f2e7768d044b",
+          "name": "food",
+          "required": true,
+          "dataType": "@sys.any",
+          "value": "$food",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "Что-то съедобное, мужского рода"
+            },
+            {
+              "lang": "ru",
+              "value": "Назови что-нибудь съедобное мужского рода"
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "1b5b089e-50ef-4e94-a301-96a59a21cc9a",
+          "name": "veg",
+          "required": true,
+          "dataType": "@sys.any",
+          "value": "$veg",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "Назови какой-нибудь овощ"
+            },
+            {
+              "lang": "ru",
+              "value": "А теперь назови овощ"
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "6f95eb8e-056f-4d2b-830f-793bd497450c",
+          "name": "number",
+          "required": true,
+          "dataType": "@sys.number",
+          "value": "$number",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "Теперь число больше ста"
+            },
+            {
+              "lang": "ru",
+              "value": "Назови число больше ста"
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "ef1f6450-f7e7-4d05-8b83-d3296eacb63c",
+          "name": "animal",
+          "required": true,
+          "dataType": "@sys.any",
+          "value": "$animal",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "И напоследок назови любое животное"
+            },
+            {
+              "lang": "ru",
+              "value": "И последний вопрос первой части — назови какое-нибудь животное"
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        }
+      ],
+      "messages": [
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "ru",
+          "speech": [
+            "Только представь: тебе приходит письмо из Хогвартса! В нём сказано: «Ты волшебник, $name! Приезжай учиться волшебству. Список вещей: котёл, мантия, и $food». С тобой едет и твой питомец — $animal.\r\nВечером в Большом зале ты садишься на табурет и надеваешь Распределяющую шляпу. Она долго кряхтит и вдруг кричит: «$veg!»\r\nТакого факультета тут отродясь не было. Дамблдор роняет очки в суп: «Уважаемая Шляпа, вы здоровы?»\r\n«Здоровее некуда! Мой стаж в годах — $number, и всё это время я повторяю одни и те же четыре слова. Хватит!» Шляпа спрыгивает с твоей головы и скачет за дверь. 😱\r\nБез неё первокурсникам придётся ночевать в Большом зале!\r\nХочешь узнать, что было дальше?"
+          ],
+          "condition": ""
+        },
+        {
+          "type": "4",
+          "title": "",
+          "payload": {
+            "Default": {
+              "Buttons": [
+                {
+                  "Text": "Да!",
+                  "IsQuickReply": true
+                }
+              ],
+              "Replacements": {
+                "😱": ""
+              }
+            },
+            "Yandex": {
+              "Replacements": {
+                "😱": "\u003cspeaker audio\u003d\"dialogs-upload/a557c651-94d8-48fd-9c43-d2b644615050/ce836709-ce10-4d38-aa99-65b6d4881eb8.opus\"\u003e"
+              }
+            },
+            "Sber": {
+              "Replacements": {
+                "😱": "\u003caudio text\u003d\"sm:96887/96888/audio/VFMcMlc9oHBxYm41.wav\"/\u003e"
+              }
+            },
+            "Marusia": {
+              "Replacements": {
+                "😱": "\u003cspeaker audio_vk_id\u003d\"2000512028_456239069\"\u003e"
+              }
+            }
+          },
+          "textToSpeech": "",
+          "lang": "ru",
+          "condition": ""
+        }
+      ],
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": false,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": false,
+  "events": [
+    {
+      "name": "text-61-1"
+    }
+  ],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}

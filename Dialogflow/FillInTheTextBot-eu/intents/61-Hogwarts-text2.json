@@ -1,0 +1,221 @@
+{
+  "id": "799c30ea-846e-48f0-8d4e-a2d4f3775b7b",
+  "parentId": "ac006efd-5072-4934-819d-8249d5e5e3df",
+  "rootParentId": "d291c001-eaf2-4136-853f-cbd2ef4cf12a",
+  "name": "61-Hogwarts-text2",
+  "auto": true,
+  "contexts": [
+    "text-61-2"
+  ],
+  "responses": [
+    {
+      "resetContexts": false,
+      "action": "saveToRepeat",
+      "affectedContexts": [
+        {
+          "name": "text-61-2",
+          "lifespan": 0
+        },
+        {
+          "name": "text-61",
+          "lifespan": 50
+        },
+        {
+          "name": "multipart-text",
+          "lifespan": 2
+        }
+      ],
+      "parameters": [
+        {
+          "id": "891c1e56-e9ae-48e3-ad5f-3f0741b88e17",
+          "name": "textKey",
+          "required": false,
+          "dataType": "@sys.any",
+          "value": "text-61-3",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "a5229265-96ab-4c1e-96a2-adb91ee88cae",
+          "name": "dislike",
+          "required": true,
+          "dataType": "@sys.any",
+          "value": "$dislike",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "Что ты не любишь делать?"
+            },
+            {
+              "lang": "ru",
+              "value": "Скажи, что тебе не нравится делать?"
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "1bf33088-a9b9-400a-95f3-e6cc1e212cf6",
+          "name": "direction",
+          "required": true,
+          "dataType": "@sys.any",
+          "value": "$direction",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "Выбери — «налево» или «направо»"
+            },
+            {
+              "lang": "ru",
+              "value": "Куда повернём — налево или направо?"
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "58ee72f0-76b6-44aa-a366-58b21a226c3c",
+          "name": "dance",
+          "required": true,
+          "dataType": "@sys.any",
+          "value": "$dance",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "Назови какой-нибудь танец"
+            },
+            {
+              "lang": "ru",
+              "value": "Какой танец ты знаешь?"
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "bb8152db-0c0a-46a1-b172-b04054c5de6a",
+          "name": "band",
+          "required": true,
+          "dataType": "@sys.any",
+          "value": "$band",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "Твоя любимая музыкальная группа?"
+            },
+            {
+              "lang": "ru",
+              "value": "Как называется твоя любимая музыкальная группа?"
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "f23c9d73-658f-45df-8acd-3d41dedd03a0",
+          "name": "animal2",
+          "required": true,
+          "dataType": "@sys.any",
+          "value": "$animal2",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "И последний вопрос — назови любое дикое животное"
+            },
+            {
+              "lang": "ru",
+              "value": "И напоследок назови какое-нибудь дикое животное"
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        }
+      ],
+      "messages": [
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "ru",
+          "speech": [
+            "Дамблдор просит тебя вернуть Шляпу до рассвета. Гарри одалживает тебе мантию-невидимку, а Гермиона — книгу «Тысяча способов не $dislike». Для поисков она бесполезна, зато очень интересная.\r\nМиссис Норрис лапой показывает, куда ускакала беглянка. Ты сворачиваешь $direction, потом ещё раз $direction, и попадаешь в запретный коридор.\r\nА там у одной из дверей дремлет $animal2 с тремя головами! Все три открывают глаза и облизываются. Ты выхватываешь палочку и кричишь: «$dance!» Сработало: зверь пускается в пляс, а ты проскальзываешь в дверь.\r\nИ что же ты видишь? Профессор Снегг со Шляпой на голове распевает во весь голос песни группы «$band»! Кажется, он делает это против своей воли. 🤯\r\nХочешь узнать, чем всё кончилось?"
+          ],
+          "condition": ""
+        },
+        {
+          "type": "4",
+          "title": "",
+          "payload": {
+            "Default": {
+              "Buttons": [
+                {
+                  "Text": "Да!",
+                  "IsQuickReply": true
+                }
+              ],
+              "Replacements": {
+                "🤯": ""
+              }
+            },
+            "Yandex": {
+              "Replacements": {
+                "🤯": "\u003cspeaker audio\u003d\"dialogs-upload/a557c651-94d8-48fd-9c43-d2b644615050/8bea37e8-5c48-48ff-a635-c1667e15dd28.opus\"\u003e"
+              }
+            },
+            "Sber": {
+              "Replacements": {
+                "🤯": "\u003caudio text\u003d\"sm:96887/96888/audio/2mbDu72YoFZVWv6R.wav\"/\u003e"
+              }
+            },
+            "Marusia": {
+              "Replacements": {
+                "🤯": "\u003cspeaker audio_vk_id\u003d\"2000512028_456239070\"\u003e"
+              }
+            }
+          },
+          "textToSpeech": "",
+          "lang": "ru",
+          "condition": ""
+        }
+      ],
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": false,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": false,
+  "events": [
+    {
+      "name": "text-61-2"
+    }
+  ],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}

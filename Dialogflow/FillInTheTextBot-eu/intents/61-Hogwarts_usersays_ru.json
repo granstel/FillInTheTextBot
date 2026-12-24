@@ -1,0 +1,132 @@
+[
+  {
+    "id": "1635ee47-4d4a-4556-a704-495cead60a51",
+    "data": [
+      {
+        "text": "про Хогвартс",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "a0f578ad-6c53-42c7-8f27-f46a348f2c44",
+    "data": [
+      {
+        "text": "Хогвартс",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "e734c8d5-bd35-4fe6-8511-1b73159ecd8a",
+    "data": [
+      {
+        "text": "история про Хогвартс",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "3579dabe-4b73-4f60-85f3-fe0d78731fa8",
+    "data": [
+      {
+        "text": "сочиним про Хогвартс",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "da42871d-eac6-41c3-9120-42dac3e1fe64",
+    "data": [
+      {
+        "text": "давай сочиним историю про Хогвартс",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "1fdc8fc0-421d-4eec-8c53-f61803558664",
+    "data": [
+      {
+        "text": "про распределяющую шляпу",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "38a6237f-4cda-4f4d-a956-b9743e323475",
+    "data": [
+      {
+        "text": "сбежавшая шляпа",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "6f3ea044-45ff-4c0e-a9af-5b6151f48fac",
+    "data": [
+      {
+        "text": "приключения в Хогвартсе",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "16acd9c0-1eb3-4f46-ac29-e77d72502b41",
+    "data": [
+      {
+        "text": "письмо из Хогвартса",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "91c593b0-8a1c-4f6d-ba79-e5f3e75d6097",
+    "data": [
+      {
+        "text": "про Гарри Поттера",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  }
+]
