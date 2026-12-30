@@ -92,7 +92,7 @@ namespace FillInTheTextBot.Services
         public static string ApplyNewYearCountdown(string text, string timeZoneId, DateTimeOffset now)
         {
             const string start = "До Нового года всего ";
-            const string fallback = start + "несколько минут";
+            const string fallback = start + "несколько минут.";
 
             if (text?.StartsWith(fallback, StringComparison.Ordinal) != true
                 || string.IsNullOrWhiteSpace(timeZoneId)
@@ -102,6 +102,12 @@ namespace FillInTheTextBot.Services
             }
 
             var local = TimeZoneInfo.ConvertTime(now, zone);
+
+            // Новогодняя ротация продолжается до 7 января включительно.
+            if (local.Month == 1 && local.Day <= 7)
+            {
+                return "Наступил Новый год!" + text[fallback.Length..];
+            }
 
             if (local.Month != 12 || local.Day != 31)
             {
@@ -117,7 +123,7 @@ namespace FillInTheTextBot.Services
                 _ => "минут"
             };
 
-            return $"{start}{minutes} {unit}{text[fallback.Length..]}";
+            return $"{start}{minutes} {unit}.{text[fallback.Length..]}";
         }
 
         /// <summary>Текущая дата по Москве (UTC+3).</summary>

@@ -115,15 +115,15 @@ namespace FillInTheTextBot.Services.Tests
         }
 
         [TestCase("2026-12-31T20:55:00Z", "Europe/Moscow", "5 минут")]
-        [TestCase("2026-12-31T20:55:00Z", "Asia/Yekaterinburg", "несколько минут")]
         [TestCase("2026-12-31T20:59:59Z", "Europe/Moscow", "1 минута")]
-        [TestCase("2026-12-31T21:00:00Z", "Europe/Moscow", "несколько минут")]
         [TestCase("2027-01-01T04:58:30Z", "America/New_York", "2 минуты")]
         [TestCase("2026-12-31T18:11:00Z", "Asia/Kathmandu", "4 минуты")]
         [TestCase("2026-12-31T23:39:00Z", "UTC", "21 минута")]
         [TestCase("2026-12-31T22:09:00Z", "UTC", "111 минут")]
         [TestCase("2026-12-31T23:46:00Z", "UTC", "14 минут")]
         [TestCase("2026-12-31T00:00:00Z", "UTC", "1440 минут")]
+        [TestCase("2027-01-08T00:00:00Z", "UTC", "несколько минут")]
+        [TestCase("2027-01-01T00:00:00Z", null, "несколько минут")]
         [TestCase("2026-12-30T23:59:00Z", "UTC", "несколько минут")]
         [TestCase("2026-12-31T23:59:00Z", "", "несколько минут")]
         [TestCase("2026-12-31T23:59:00Z", null, "несколько минут")]
@@ -135,6 +135,19 @@ namespace FillInTheTextBot.Services.Tests
             var result = StoryComputations.ApplyNewYearCountdown(text, zone, DateTimeOffset.Parse(utc));
 
             Assert.That(result, Is.EqualTo($"До Нового года всего {expected}. Ещё несколько минут."));
+        }
+
+        [TestCase("2026-12-31T20:55:00Z", "Asia/Yekaterinburg")]
+        [TestCase("2026-12-31T21:00:00Z", "Europe/Moscow")]
+        [TestCase("2027-01-01T04:58:30Z", "Europe/Moscow")]
+        [TestCase("2027-01-07T23:59:59Z", "UTC")]
+        public void ApplyNewYearCountdown_AfterLocalMidnight_ReplacesFirstSentence(string utc, string zone)
+        {
+            const string text = "До Нового года всего несколько минут. Ты сидишь у ёлки, и вдруг — тук-тук! 🚪";
+
+            var result = StoryComputations.ApplyNewYearCountdown(text, zone, DateTimeOffset.Parse(utc));
+
+            Assert.That(result, Is.EqualTo("Наступил Новый год! Ты сидишь у ёлки, и вдруг — тук-тук! 🚪"));
         }
 
         [TestCase("2026-12-31T20:59:59Z", "2026-12-31")]
