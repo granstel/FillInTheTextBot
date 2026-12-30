@@ -21,6 +21,8 @@ namespace FillInTheTextBot.Models
 
         public string Language { get; set; }
 
+        public string TimeZoneId { get; set; }
+
         public string SessionId { get; set; }
 
         public bool? NewSession { get; set; }

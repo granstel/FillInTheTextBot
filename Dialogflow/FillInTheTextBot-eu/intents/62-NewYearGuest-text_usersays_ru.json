@@ -1,0 +1,842 @@
+[
+  {
+    "id": "119d7136-b1c1-47d3-8617-446b8e79b9a2",
+    "data": [
+      {
+        "text": "Саша",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "name"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "5df1e3c4-dd46-48b4-8f5d-0c0a324bc5c0",
+    "data": [
+      {
+        "text": "Маша",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "name"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "f16a3651-a745-4a1f-9c63-becacba5a433",
+    "data": [
+      {
+        "text": "Ваня",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "name"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "a8197b14-a1d3-47fe-8c3f-52c2d5b28d9c",
+    "data": [
+      {
+        "text": "Аня",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "name"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "f3b22068-f4c9-4f95-91ed-49e1f3754513",
+    "data": [
+      {
+        "text": "Максим",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "name"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "7f232d16-f6e8-4522-80fc-a9e089126324",
+    "data": [
+      {
+        "text": "Катя",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "name"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "6b8cb106-939a-4d0a-8661-3231d2058acd",
+    "data": [
+      {
+        "text": "Миша",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "name"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "8d21d873-eaed-47e7-a95e-79497683a778",
+    "data": [
+      {
+        "text": "Лиза",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "name"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "12078d0a-9a87-44d1-a92e-92498625ee26",
+    "data": [
+      {
+        "text": "кот",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "animal"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "441c760a-1cde-435a-9b98-3fc977cacbc5",
+    "data": [
+      {
+        "text": "медведь",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "animal"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "bfce3889-39bf-45bc-9182-15591b0b7f71",
+    "data": [
+      {
+        "text": "пёс",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "animal"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "444cad04-e2bb-4393-94af-1204af57f98c",
+    "data": [
+      {
+        "text": "слон",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "animal"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "035cd1e0-a78d-457b-a762-0235c3a28125",
+    "data": [
+      {
+        "text": "заяц",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "animal"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "5a9e803b-2080-4429-9ee3-05ef720c1adb",
+    "data": [
+      {
+        "text": "ёж",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "animal"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "7ff6eea7-102c-4282-938d-a744701b8889",
+    "data": [
+      {
+        "text": "тигр",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "animal"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "d9391c80-bece-4ac4-8867-333e45bd88ce",
+    "data": [
+      {
+        "text": "енот",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "animal"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "ad52781e-da3d-4987-8111-35bae0866108",
+    "data": [
+      {
+        "text": "пушистый",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "adj1"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "fe38e337-9518-459a-af99-f6f8b7363070",
+    "data": [
+      {
+        "text": "смешной",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "adj1"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "acc86ff3-4f76-4d4c-98ba-d966acced61e",
+    "data": [
+      {
+        "text": "лохматый",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "adj1"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "33dc5fb3-2bd6-49ef-a9df-7ae3d0c1dc9f",
+    "data": [
+      {
+        "text": "синий",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "adj1"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "abdbaac7-80fe-47bf-8e0b-e473454e325e",
+    "data": [
+      {
+        "text": "огромный",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "adj1"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "fc6907fd-6637-45a5-b078-07dcd7cfb95e",
+    "data": [
+      {
+        "text": "весёлый",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "adj1"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "0dcd3f52-bbc1-4a0b-8eb8-3961d3b6fdc4",
+    "data": [
+      {
+        "text": "полосатый",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "adj1"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "25a66ac0-711b-498a-ae5e-073d85e7c3fb",
+    "data": [
+      {
+        "text": "маленький",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "adj1"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "fd77d363-e73f-4b7e-a6c9-500d31aca0e4",
+    "data": [
+      {
+        "text": "красная",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "adj2"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "0e8f1434-99ab-4e08-a9fe-3783c65e032f",
+    "data": [
+      {
+        "text": "мохнатая",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "adj2"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "73c87b7a-f090-42d8-a8f9-c341666d2f78",
+    "data": [
+      {
+        "text": "красивая",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "adj2"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "3d0a5967-a6a3-49c2-a3a3-be0f18cbb0a2",
+    "data": [
+      {
+        "text": "большая",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "adj2"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "9472c4dc-340c-4006-8e3b-dba50f493081",
+    "data": [
+      {
+        "text": "волшебная",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "adj2"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "a912e524-8ffd-4c81-8591-9c7ac0c6c26f",
+    "data": [
+      {
+        "text": "зелёная",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "adj2"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "46a5d0da-ae68-413c-b2dc-8b94ae711dfc",
+    "data": [
+      {
+        "text": "блестящая",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "adj2"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "d81857fe-5452-44df-bfe9-4042c8eefcf9",
+    "data": [
+      {
+        "text": "забавная",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "adj2"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "b7cf6208-6806-45ca-85c9-fe610952d5cf",
+    "data": [
+      {
+        "text": "101",
+        "userDefined": true,
+        "meta": "@sys.number",
+        "alias": "number"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "92ad6fb2-d105-42e1-967b-cddbc337569f",
+    "data": [
+      {
+        "text": "125",
+        "userDefined": true,
+        "meta": "@sys.number",
+        "alias": "number"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "b87b1b48-005e-4bce-a95b-b68d364efffd",
+    "data": [
+      {
+        "text": "150",
+        "userDefined": true,
+        "meta": "@sys.number",
+        "alias": "number"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "140bbd27-c544-4ff1-a331-bae62e5f9f50",
+    "data": [
+      {
+        "text": "200",
+        "userDefined": true,
+        "meta": "@sys.number",
+        "alias": "number"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "173da07d-6ccc-4ecd-a564-588f80147ecb",
+    "data": [
+      {
+        "text": "365",
+        "userDefined": true,
+        "meta": "@sys.number",
+        "alias": "number"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "c1d7c0f3-b9aa-425f-9392-6108331957d9",
+    "data": [
+      {
+        "text": "500",
+        "userDefined": true,
+        "meta": "@sys.number",
+        "alias": "number"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "68a71774-c452-4388-a0f7-c5faaa993e31",
+    "data": [
+      {
+        "text": "999",
+        "userDefined": true,
+        "meta": "@sys.number",
+        "alias": "number"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "b4f790ab-1b8a-482d-937f-3e39b471e18c",
+    "data": [
+      {
+        "text": "1000",
+        "userDefined": true,
+        "meta": "@sys.number",
+        "alias": "number"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "cdb9aa62-7d5c-4f53-8c5b-e3c5e8e1725b",
+    "data": [
+      {
+        "text": "торт",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "food"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "f4d0f3df-d524-4174-8f90-be8ff1e50c67",
+    "data": [
+      {
+        "text": "пицца",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "food"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "903fbb31-e089-4343-97ba-2a7097edb674",
+    "data": [
+      {
+        "text": "мороженое",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "food"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "3bda575f-0340-4630-9520-913d220f511a",
+    "data": [
+      {
+        "text": "мандарины",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "food"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "7fde0f00-b8ca-419d-8bb0-ca492c796c8b",
+    "data": [
+      {
+        "text": "шоколадка",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "food"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "a49c64b8-844d-4693-9ad3-14a5c95ff320",
+    "data": [
+      {
+        "text": "пельмени",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "food"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "33dc8e90-fca0-4687-a93f-ceb3bf57aa0d",
+    "data": [
+      {
+        "text": "пирог",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "food"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "13b23367-a39e-49c0-8ecd-cd5f08c91984",
+    "data": [
+      {
+        "text": "оливье",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "food"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "d9a00a9e-0b86-4d83-b2d8-0ba35d21244e",
+    "data": [
+      {
+        "text": "читать книги",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "hobby"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "6e1864ac-0333-4a10-a609-28855b15ae69",
+    "data": [
+      {
+        "text": "пить чай",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "hobby"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "7cd36a42-3352-40c5-9f6f-e62ae7ca5d24",
+    "data": [
+      {
+        "text": "кататься на коньках",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "hobby"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "6ecd6270-9680-4a0f-ba49-18f4aceb8b79",
+    "data": [
+      {
+        "text": "играть в снежки",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "hobby"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "9b041a39-9296-4505-8932-cf8b34a18627",
+    "data": [
+      {
+        "text": "смотреть мультики",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "hobby"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "8cd0407a-f132-422f-93ae-ba37439dd664",
+    "data": [
+      {
+        "text": "гулять",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "hobby"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "20c50e3a-12ac-404e-8067-9c3d74a1c361",
+    "data": [
+      {
+        "text": "лепить снеговика",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "hobby"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  },
+  {
+    "id": "390acca7-fdb0-4c8d-9a19-9d289c612bb0",
+    "data": [
+      {
+        "text": "спать",
+        "userDefined": true,
+        "meta": "@sys.any",
+        "alias": "hobby"
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "ru",
+    "updated": 0
+  }
+]

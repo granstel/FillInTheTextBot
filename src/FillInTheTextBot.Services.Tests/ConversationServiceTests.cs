@@ -26,6 +26,7 @@ namespace FillInTheTextBot.Services.Tests
         private ConversationConfiguration _configuration;
         private RotationStore _rotationStore;
 
+        private Mock<TimeProvider> _time;
         private ConversationService _target;
 
         private Fixture _fixture;
@@ -53,8 +54,9 @@ namespace FillInTheTextBot.Services.Tests
 
             var storyRotation = new StoryRotation(_rotationStore, new RotationConfiguration(), new Random(1), TimeProvider.System);
 
+            _time = new Mock<TimeProvider>();
             _target = new ConversationService(_configuration, _dialogflowService.Object, _cache.Object, _backgroundTasks.Object,
-                storyRotation, NullLogger<ConversationService>.Instance);
+                storyRotation, _time.Object, NullLogger<ConversationService>.Instance);
 
             _fixture = new Fixture { OmitAutoProperties = true };
         }

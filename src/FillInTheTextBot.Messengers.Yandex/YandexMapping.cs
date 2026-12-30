@@ -22,6 +22,7 @@ namespace FillInTheTextBot.Messengers.Yandex
             destinaton.SessionId = source.Session?.SessionId;
             destinaton.NewSession = source.Session?.New;
             destinaton.Language = source.Meta?.Locale;
+            destinaton.TimeZoneId = source.Meta?.Timezone;
             destinaton.HasScreen = source.Meta?.Interfaces?.Screen != null;
             destinaton.ClientId = source.Meta?.ClientId;
             destinaton.Source = Source.Yandex;

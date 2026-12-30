@@ -6,7 +6,8 @@ using FillInTheTextBot.Models;
 namespace FillInTheTextBot.Services
 {
     /// <summary>
-    /// Встроенные вычислители значений для отдельных историй. Привязаны к ключу текста (textKey):
+    /// Встроенные вычислители значений для отдельных историй.
+    /// Значения, известные до опроса, привязаны к ключу текста (textKey):
     /// когда бот собирается отрендерить такой текст, посчитанное значение кладётся в контекст Dialogflow
     /// и едет вместе с запросом рендера (без отдельного сетевого вызова), а в тексте подставляется через #context.
     /// Срабатывает при любом способе запуска истории (по названию, как «самая свежая», случайно и т.п.),
@@ -85,6 +86,71 @@ namespace FillInTheTextBot.Services
 
                 return false;
             }
+        }
+
+        // Опрос может закончиться уже после полуночи. Выбираем обе фразы при выдаче готовой истории.
+        public static string ApplyNewYearPhrases(string text, IReadOnlyDictionary<string, string> phrases,
+            string timeZoneId, DateTimeOffset now)
+        {
+            const string openingToken = "{{opening}}";
+            const string celebrationToken = "{{celebration}}";
+
+            if (string.IsNullOrEmpty(text))
+            {
+                return text;
+            }
+
+            // Ответы игрока находятся между этими двумя метками. Их содержимое не меняем.
+            var start = text.IndexOf(openingToken, StringComparison.Ordinal);
+            var end = text.LastIndexOf(celebrationToken, StringComparison.Ordinal);
+            if (start < 0 || end < start + openingToken.Length)
+            {
+                return text;
+            }
+
+            var opening = phrases?.GetValueOrDefault("opening");
+            var celebration = phrases?.GetValueOrDefault("celebration");
+
+            if (!string.IsNullOrWhiteSpace(timeZoneId) && TimeZoneInfo.TryFindSystemTimeZoneById(timeZoneId, out var zone))
+            {
+                var local = TimeZoneInfo.ConvertTime(now, zone);
+                if (local.Month == 12 && local.Day == 31)
+                {
+                    var minutes = (24 - local.Hour) * 60 - local.Minute;
+                    var countdown = phrases?.GetValueOrDefault("countdown");
+                    if (!string.IsNullOrWhiteSpace(countdown))
+                    {
+                        opening = countdown.Replace("{{minutes}}", FormatMinutes(minutes));
+                    }
+                }
+                // Новогодняя ротация продолжается до 7 января включительно.
+                else if (local.Month == 1 && local.Day <= 7)
+                {
+                    var afterOpening = phrases?.GetValueOrDefault("openingAfterMidnight");
+                    var afterCelebration = phrases?.GetValueOrDefault("celebrationAfterMidnight");
+                    if (!string.IsNullOrWhiteSpace(afterOpening) && !string.IsNullOrWhiteSpace(afterCelebration))
+                    {
+                        opening = afterOpening;
+                        celebration = afterCelebration;
+                    }
+                }
+            }
+
+            return (text[..start] + opening + text[(start + openingToken.Length)..end]
+                + celebration + text[(end + celebrationToken.Length)..]).Trim();
+        }
+
+        private static string FormatMinutes(int minutes)
+        {
+            var unit = (minutes % 100) switch
+            {
+                11 or 12 or 13 or 14 => "минут",
+                _ when minutes % 10 == 1 => "минута",
+                _ when minutes % 10 is 2 or 3 or 4 => "минуты",
+                _ => "минут"
+            };
+
+            return $"{minutes} {unit}";
         }
 
         /// <summary>Текущая дата по Москве (UTC+3).</summary>

@@ -8,6 +8,8 @@ namespace FillInTheTextBot.Models
 
         public IDictionary<string, string> Replacements { get; set; }
 
+        public IReadOnlyDictionary<string, string> StoryPhrases { get; set; }
+
         public SourcePayload()
         {
             Buttons = new List<Button>();
