@@ -49,6 +49,7 @@ namespace FillInTheTextBot.Messengers.Yandex.Tests
             Assert.That(result.SessionId, Is.EqualTo(source.Session.SessionId));
             Assert.That(result.NewSession, Is.EqualTo(source.Session.New));
             Assert.That(result.Language, Is.EqualTo(source.Meta.Locale));
+            Assert.That(result.TimeZoneId, Is.EqualTo(source.Meta.Timezone));
             Assert.That(source.Meta.Interfaces.Screen != null, Is.EqualTo(result.HasScreen));
             Assert.That(source.Meta.ClientId, Is.EqualTo(result.ClientId));
             Assert.That(result.Source, Is.EqualTo(Source.Yandex));

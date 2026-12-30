@@ -22,17 +22,19 @@ namespace FillInTheTextBot.Services
         private readonly IRedisCacheService _cache;
         private readonly IBackgroundTaskQueue _backgroundTasks;
         private readonly StoryRotation _storyRotation;
+        private readonly TimeProvider _time;
         private readonly ILogger<ConversationService> _log;
 
         public ConversationService(ConversationConfiguration configuration, IDialogflowService dialogflowService,
             IRedisCacheService cache, IBackgroundTaskQueue backgroundTasks, StoryRotation storyRotation,
-            ILogger<ConversationService> log)
+            TimeProvider time, ILogger<ConversationService> log)
         {
             _dialogflowService = dialogflowService;
             _cache = cache;
             _backgroundTasks = backgroundTasks;
             _configuration = configuration;
             _storyRotation = storyRotation;
+            _time = time;
             _log = log;
         }
 
@@ -73,6 +75,11 @@ namespace FillInTheTextBot.Services
             response.Buttons = GetButtonsFromPayload(response.Buttons, dialog?.Payload, request.Source);
 
             response = await TryGetAnswerForCancelsSlotFilling(dialog?.CancelsSlotFilling, response, request.SessionId, request.ScopeKey);
+            if (dialog is { IntentName: "62-NewYearGuest-text", ParametersIncomplete: false, Action: "saveToRepeat" })
+            {
+                response.Text = StoryComputations.ApplyNewYearCountdown(response.Text, request.TimeZoneId, _time.GetUtcNow());
+            }
+
             response.Text = GetResponseText(request.Appeal, response.Text);
 
             var texts = TryAddReplacementsFromPayload(dialog?.Payload, request.Source, response.Text);

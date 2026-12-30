@@ -114,6 +114,29 @@ namespace FillInTheTextBot.Services.Tests
             Assert.That(context.Parameters["daysLeft"], Is.EqualTo("1"));
         }
 
+        [TestCase("2026-12-31T20:55:00Z", "Europe/Moscow", "5 минут")]
+        [TestCase("2026-12-31T20:55:00Z", "Asia/Yekaterinburg", "несколько минут")]
+        [TestCase("2026-12-31T20:59:59Z", "Europe/Moscow", "1 минута")]
+        [TestCase("2026-12-31T21:00:00Z", "Europe/Moscow", "несколько минут")]
+        [TestCase("2027-01-01T04:58:30Z", "America/New_York", "2 минуты")]
+        [TestCase("2026-12-31T18:11:00Z", "Asia/Kathmandu", "4 минуты")]
+        [TestCase("2026-12-31T23:39:00Z", "UTC", "21 минута")]
+        [TestCase("2026-12-31T22:09:00Z", "UTC", "111 минут")]
+        [TestCase("2026-12-31T23:46:00Z", "UTC", "14 минут")]
+        [TestCase("2026-12-31T00:00:00Z", "UTC", "1440 минут")]
+        [TestCase("2026-12-30T23:59:00Z", "UTC", "несколько минут")]
+        [TestCase("2026-12-31T23:59:00Z", "", "несколько минут")]
+        [TestCase("2026-12-31T23:59:00Z", null, "несколько минут")]
+        [TestCase("2026-12-31T23:59:00Z", "Invalid/Zone", "несколько минут")]
+        public void ApplyNewYearCountdown_UsesLocalTime(string utc, string zone, string expected)
+        {
+            const string text = "До Нового года всего несколько минут. Ещё несколько минут.";
+
+            var result = StoryComputations.ApplyNewYearCountdown(text, zone, DateTimeOffset.Parse(utc));
+
+            Assert.That(result, Is.EqualTo($"До Нового года всего {expected}. Ещё несколько минут."));
+        }
+
         [TestCase("2026-12-31T20:59:59Z", "2026-12-31")]
         [TestCase("2026-12-31T21:00:00Z", "2027-01-01")]
         public void ToMoscowDate_UtcMoment_DateInMoscow(string utc, string expected)

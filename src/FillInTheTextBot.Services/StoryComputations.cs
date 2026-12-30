@@ -6,7 +6,8 @@ using FillInTheTextBot.Models;
 namespace FillInTheTextBot.Services
 {
     /// <summary>
-    /// Встроенные вычислители значений для отдельных историй. Привязаны к ключу текста (textKey):
+    /// Встроенные вычислители значений для отдельных историй.
+    /// Значения, известные до опроса, привязаны к ключу текста (textKey):
     /// когда бот собирается отрендерить такой текст, посчитанное значение кладётся в контекст Dialogflow
     /// и едет вместе с запросом рендера (без отдельного сетевого вызова), а в тексте подставляется через #context.
     /// Срабатывает при любом способе запуска истории (по названию, как «самая свежая», случайно и т.п.),
@@ -85,6 +86,38 @@ namespace FillInTheTextBot.Services
 
                 return false;
             }
+        }
+
+        // Опрос может закончиться уже после полуночи. Уточняем время только в начале готовой истории.
+        public static string ApplyNewYearCountdown(string text, string timeZoneId, DateTimeOffset now)
+        {
+            const string start = "До Нового года всего ";
+            const string fallback = start + "несколько минут";
+
+            if (text?.StartsWith(fallback, StringComparison.Ordinal) != true
+                || string.IsNullOrWhiteSpace(timeZoneId)
+                || !TimeZoneInfo.TryFindSystemTimeZoneById(timeZoneId, out var zone))
+            {
+                return text;
+            }
+
+            var local = TimeZoneInfo.ConvertTime(now, zone);
+
+            if (local.Month != 12 || local.Day != 31)
+            {
+                return text;
+            }
+
+            var minutes = (24 - local.Hour) * 60 - local.Minute;
+            var unit = (minutes % 100) switch
+            {
+                11 or 12 or 13 or 14 => "минут",
+                _ when minutes % 10 == 1 => "минута",
+                _ when minutes % 10 is 2 or 3 or 4 => "минуты",
+                _ => "минут"
+            };
+
+            return $"{start}{minutes} {unit}{text[fallback.Length..]}";
         }
 
         /// <summary>Текущая дата по Москве (UTC+3).</summary>
