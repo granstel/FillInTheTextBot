@@ -23,6 +23,11 @@ namespace FillInTheTextBot.Messengers.Yandex
         {
             var request = input.ToRequest();
 
+            if (request is not null && !IsPing(request))
+            {
+                YandexMetrics.RecordRequest(input.Meta?.Timezone);
+            }
+
             input.TryGetFromUserState(Models.Request.IsOldUserKey, out bool isOldUser);
 
             request.IsOldUser = isOldUser;
@@ -52,11 +57,14 @@ namespace FillInTheTextBot.Messengers.Yandex
             return request;
         }
 
+        private static bool IsPing(Models.Request request) =>
+            PingCommand.Equals(request.Text, StringComparison.InvariantCultureIgnoreCase);
+
         protected override Models.Response ProcessCommand(Models.Request request)
         {
             Models.Response response = null;
 
-            if (PingCommand.Equals(request.Text, StringComparison.InvariantCultureIgnoreCase))
+            if (IsPing(request))
             {
                 response = new Models.Response { Text = PongResponse };
             }

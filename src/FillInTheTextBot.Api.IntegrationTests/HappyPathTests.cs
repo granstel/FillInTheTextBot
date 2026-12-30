@@ -135,6 +135,9 @@ public class HappyPathTests
 
         Assert.That(metrics, Does.Contain("metrics{"),
             "Кастомная метрика должна отдаваться под прежним именем, иначе сломаются дашборды");
+        Assert.That(metrics.Split('\n').Any(line =>
+            line.StartsWith("yandex_requests_by_timezone_total{", StringComparison.Ordinal) &&
+            line.Contains("timezone=\"UTC\"", StringComparison.Ordinal)), Is.True);
     }
 
 
