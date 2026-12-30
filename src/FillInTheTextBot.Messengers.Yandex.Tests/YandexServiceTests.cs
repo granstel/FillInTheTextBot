@@ -1,4 +1,6 @@
-﻿using System.Threading.Tasks;
+﻿using System.Collections.Generic;
+using System.Diagnostics.Metrics;
+using System.Threading.Tasks;
 using AutoFixture;
 using FillInTheTextBot.Services;
 using Microsoft.Extensions.Logging;
@@ -54,6 +56,45 @@ namespace FillInTheTextBot.Messengers.Yandex.Tests
             _mockRepository.VerifyAll();
 
             Assert.That(result, Is.Not.Null);
+        }
+
+        [TestCase("Europe/Moscow", "Europe/Moscow")]
+        [TestCase("Asia/Vladivostok", "Asia/Vladivostok")]
+        [TestCase("europe/moscow", "Europe/Moscow")]
+        [TestCase("UTC", "UTC")]
+        [TestCase("Etc/UTC", "Etc/UTC")]
+        [TestCase(null, "missing")]
+        [TestCase(" ", "missing")]
+        [TestCase("unknown-value", "invalid")]
+        [TestCase("Europe/Moscow/extra", "invalid")]
+        public async Task ProcessIncomingAsync_CountsTimeZoneOnceAndSkipsPing(string timeZone, string expected)
+        {
+            var samples = new List<(long Value, string Key, object Label)>();
+            using var listener = new MeterListener();
+            listener.InstrumentPublished = (instrument, meterListener) =>
+            {
+                if (instrument.Meter.Name == MetricsCollector.MeterName && instrument.Name == "yandex_requests_by_timezone")
+                {
+                    meterListener.EnableMeasurementEvents(instrument);
+                }
+            };
+            listener.SetMeasurementEventCallback<long>((_, value, tags, _) =>
+            {
+                foreach (var tag in tags)
+                {
+                    samples.Add((value, tag.Key, tag.Value));
+                }
+            });
+            listener.Start();
+            _conversationService.Setup(s => s.GetResponseAsync(It.IsAny<Models.Request>())).ReturnsAsync(new Models.Response());
+            var input = CreateInput();
+            input.Meta = new() { Timezone = timeZone };
+
+            await _target.ProcessIncomingAsync(input);
+            input.Request.OriginalUtterance = "PING";
+            await _target.ProcessIncomingAsync(input);
+
+            Assert.That(samples, Is.EqualTo(new[] { (1L, "timezone", (object)expected) }));
         }
 
         [TestCase(true)]
