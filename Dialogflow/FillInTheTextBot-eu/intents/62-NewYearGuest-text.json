@@ -1,0 +1,288 @@
+{
+  "id": "f6e5611d-6619-49ed-a5c9-565f85c0c6d7",
+  "parentId": "1bfe335d-bb63-4c8c-9c4c-ca8be999f055",
+  "rootParentId": "d291c001-eaf2-4136-853f-cbd2ef4cf12a",
+  "name": "62-NewYearGuest-text",
+  "auto": true,
+  "contexts": [
+    "text-62"
+  ],
+  "responses": [
+    {
+      "resetContexts": false,
+      "action": "saveToRepeat",
+      "affectedContexts": [
+        {
+          "name": "text-62",
+          "lifespan": 0
+        }
+      ],
+      "parameters": [
+        {
+          "id": "f15552ce-60c2-4b2f-b4d8-656564409ecf",
+          "name": "text-name",
+          "required": false,
+          "dataType": "@sys.any",
+          "value": "«Новогодний гость».",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "63894aac-d479-4966-a425-82c69a1abd1b",
+          "name": "name",
+          "required": true,
+          "dataType": "@sys.any",
+          "value": "$name",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "Как тебя зовут?"
+            },
+            {
+              "lang": "ru",
+              "value": "Скажи своё имя."
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "c980822b-b235-4b5f-b383-aafa6b8d3a7e",
+          "name": "animal",
+          "required": true,
+          "dataType": "@sys.any",
+          "value": "$animal",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "Назови животное мужского рода"
+            },
+            {
+              "lang": "ru",
+              "value": "Какое животное мужского рода ты знаешь?"
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "7c31f786-e30a-413a-af42-121a6af9e0b8",
+          "name": "adj1",
+          "required": true,
+          "dataType": "@sys.any",
+          "value": "$adj1",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "«Какой»?"
+            },
+            {
+              "lang": "ru",
+              "value": "Скажи прилагательное. Какой?"
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "5cbe5723-67c9-4e29-9b34-8d3c8e32954f",
+          "name": "adj2",
+          "required": true,
+          "dataType": "@sys.any",
+          "value": "$adj2",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "А теперь «какая»?"
+            },
+            {
+              "lang": "ru",
+              "value": "Теперь назови прилагательное. Какая?"
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "ccf6b7ec-6340-4313-87b5-870c93a7d53a",
+          "name": "number",
+          "required": true,
+          "dataType": "@sys.number",
+          "value": "$number",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "Назови число больше ста"
+            },
+            {
+              "lang": "ru",
+              "value": "Скажи любое число больше ста."
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "9dd3ecf6-4267-4097-bbcc-00f8fd5a677e",
+          "name": "food",
+          "required": true,
+          "dataType": "@sys.any",
+          "value": "$food",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "Назови что-нибудь очень вкусное"
+            },
+            {
+              "lang": "ru",
+              "value": "Скажи, что для тебя самое вкусное?"
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "38fdc26b-4c3b-4198-8664-cf278bf3d76f",
+          "name": "hobby",
+          "required": true,
+          "dataType": "@sys.any",
+          "value": "$hobby",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [
+            {
+              "lang": "ru",
+              "value": "И напоследок: что ты любишь делать зимним вечером?"
+            },
+            {
+              "lang": "ru",
+              "value": "И последний вопрос. Что тебе нравится делать зимним вечером?"
+            }
+          ],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        }
+      ],
+      "messages": [
+        {
+          "type": "2",
+          "platform": "telegram",
+          "title": "",
+          "replies": [
+            "Повтори пожалуйста"
+          ],
+          "textToSpeech": "",
+          "lang": "ru",
+          "condition": ""
+        },
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "ru",
+          "speech": [
+            "До Нового года всего несколько минут. Ты сидишь у ёлки, и вдруг — тук-тук! 🚪\r\nНа пороге стоит $adj1 $animal. Нос замёрз, за спиной мешок, а шапка на нём — $adj2!\r\n— $name? Фух, нашёл! Дед Мороз не успевает, так что сегодня я за него. Пока шёл, считал снежинки и досчитал до $number!\r\nОн заглянул в мешок и смутился:\r\n— Тут был подарок — $food. Но дорога такая длинная, а я такой голодный… В общем, вот бантик от него 🎀\r\nЗато поздравление в целости! — Гость влез на табуретку и торжественно объявил:\r\n— С Новым годом, $name! Пусть дома будет тепло, близкие — рядом, и всегда найдётся время $hobby!\r\nТут забили куранты! 🎉 Вы загадали желания, а потом гость свернулся клубочком на твоей подушке и засопел. Кажется, он останется до весны.\r\nКакое милое поздравление получилось! Сочиним ещё что-нибудь?"
+          ],
+          "condition": ""
+        },
+        {
+          "type": "4",
+          "title": "",
+          "payload": {
+            "Default": {
+              "Buttons": [
+                {
+                  "Text": "Да!",
+                  "IsQuickReply": true
+                }
+              ],
+              "Replacements": {
+                "🚪": "",
+                "🎀": "",
+                "🎉": ""
+              }
+            },
+            "Sber": {
+              "Buttons": [
+                {
+                  "Text": "Оценить историю",
+                  "IsQuickReply": true
+                }
+              ]
+            },
+            "Yandex": {
+              "Buttons": [
+                {
+                  "Text": "Оценить историю",
+                  "Url": "https://dialogs.yandex.ru/store/skills/12ef2083-sochinyal",
+                  "IsQuickReply": false
+                }
+              ],
+              "Replacements": {
+                "🚪": "",
+                "🎀": "",
+                "🎉": ""
+              }
+            },
+            "Marusia": {
+              "Buttons": [
+                {
+                  "Text": "Поблагодарить разработчиков",
+                  "Url": "https://vk.com/im?sel=-201360423",
+                  "IsQuickReply": false
+                }
+              ]
+            }
+          },
+          "textToSpeech": "",
+          "lang": "ru",
+          "condition": ""
+        }
+      ],
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": false,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": false,
+  "events": [
+    {
+      "name": "text-62"
+    }
+  ],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}
