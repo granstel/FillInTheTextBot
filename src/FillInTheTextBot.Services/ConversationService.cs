@@ -77,7 +77,8 @@ namespace FillInTheTextBot.Services
             response = await TryGetAnswerForCancelsSlotFilling(dialog?.CancelsSlotFilling, response, request.SessionId, request.ScopeKey);
             if (dialog is { IntentName: "62-NewYearGuest-text", ParametersIncomplete: false, Action: "saveToRepeat" })
             {
-                response.Text = StoryComputations.ApplyNewYearCountdown(response.Text, request.TimeZoneId, _time.GetUtcNow());
+                var phrases = dialog.Payload?.GetValueOrDefault(Source.Default)?.StoryPhrases;
+                response.Text = StoryComputations.ApplyNewYearPhrases(response.Text, phrases, request.TimeZoneId, _time.GetUtcNow());
             }
 
             response.Text = GetResponseText(request.Appeal, response.Text);

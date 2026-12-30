@@ -89,41 +89,59 @@ namespace FillInTheTextBot.Services
         }
 
         // Опрос может закончиться уже после полуночи. Выбираем обе фразы при выдаче готовой истории.
-        public static string ApplyNewYearCountdown(string text, string timeZoneId, DateTimeOffset now)
+        public static string ApplyNewYearPhrases(string text, IReadOnlyDictionary<string, string> phrases,
+            string timeZoneId, DateTimeOffset now)
         {
-            const string start = "До Нового года всего ";
-            const string fallback = start + "несколько минут.";
+            const string openingToken = "{{opening}}";
+            const string celebrationToken = "{{celebration}}";
 
-            if (text?.StartsWith(fallback, StringComparison.Ordinal) != true
-                || string.IsNullOrWhiteSpace(timeZoneId)
-                || !TimeZoneInfo.TryFindSystemTimeZoneById(timeZoneId, out var zone))
+            if (string.IsNullOrEmpty(text))
             {
                 return text;
             }
 
-            var local = TimeZoneInfo.ConvertTime(now, zone);
-
-            // Новогодняя ротация продолжается до 7 января включительно.
-            if (local.Month == 1 && local.Day <= 7)
+            // Ответы игрока находятся между этими двумя метками. Их содержимое не меняем.
+            var start = text.IndexOf(openingToken, StringComparison.Ordinal);
+            var end = text.LastIndexOf(celebrationToken, StringComparison.Ordinal);
+            if (start < 0 || end < start + openingToken.Length)
             {
-                // Все ответы игрока стоят до курантов. Совпадения в самих ответах сохраняем.
-                const string chimes = "Тут забили куранты!";
-                var index = text.LastIndexOf(chimes, StringComparison.Ordinal);
-                if (index >= fallback.Length)
+                return text;
+            }
+
+            var opening = phrases?.GetValueOrDefault("opening");
+            var celebration = phrases?.GetValueOrDefault("celebration");
+
+            if (!string.IsNullOrWhiteSpace(timeZoneId) && TimeZoneInfo.TryFindSystemTimeZoneById(timeZoneId, out var zone))
+            {
+                var local = TimeZoneInfo.ConvertTime(now, zone);
+                if (local.Month == 12 && local.Day == 31)
                 {
-                    return "Наступил Новый год!" + text[fallback.Length..index]
-                        + "Тут за окном загремел салют!" + text[(index + chimes.Length)..];
+                    var minutes = (24 - local.Hour) * 60 - local.Minute;
+                    var countdown = phrases?.GetValueOrDefault("countdown");
+                    if (!string.IsNullOrWhiteSpace(countdown))
+                    {
+                        opening = countdown.Replace("{{minutes}}", FormatMinutes(minutes));
+                    }
                 }
-
-                return "Наступил Новый год!" + text[fallback.Length..];
+                // Новогодняя ротация продолжается до 7 января включительно.
+                else if (local.Month == 1 && local.Day <= 7)
+                {
+                    var afterOpening = phrases?.GetValueOrDefault("openingAfterMidnight");
+                    var afterCelebration = phrases?.GetValueOrDefault("celebrationAfterMidnight");
+                    if (!string.IsNullOrWhiteSpace(afterOpening) && !string.IsNullOrWhiteSpace(afterCelebration))
+                    {
+                        opening = afterOpening;
+                        celebration = afterCelebration;
+                    }
+                }
             }
 
-            if (local.Month != 12 || local.Day != 31)
-            {
-                return text;
-            }
+            return (text[..start] + opening + text[(start + openingToken.Length)..end]
+                + celebration + text[(end + celebrationToken.Length)..]).Trim();
+        }
 
-            var minutes = (24 - local.Hour) * 60 - local.Minute;
+        private static string FormatMinutes(int minutes)
+        {
             var unit = (minutes % 100) switch
             {
                 11 or 12 or 13 or 14 => "минут",
@@ -132,7 +150,7 @@ namespace FillInTheTextBot.Services
                 _ => "минут"
             };
 
-            return $"{start}{minutes} {unit}.{text[fallback.Length..]}";
+            return $"{minutes} {unit}";
         }
 
         /// <summary>Текущая дата по Москве (UTC+3).</summary>

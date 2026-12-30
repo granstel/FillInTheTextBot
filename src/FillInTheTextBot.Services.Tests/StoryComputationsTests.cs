@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using NUnit.Framework;
 
 namespace FillInTheTextBot.Services.Tests
@@ -114,6 +115,15 @@ namespace FillInTheTextBot.Services.Tests
             Assert.That(context.Parameters["daysLeft"], Is.EqualTo("1"));
         }
 
+        private static readonly IReadOnlyDictionary<string, string> Phrases = new Dictionary<string, string>
+        {
+            ["opening"] = "Осталось несколько минут.",
+            ["countdown"] = "Осталось {{minutes}}.",
+            ["celebration"] = "Бьют часы!",
+            ["openingAfterMidnight"] = "Уже январь!",
+            ["celebrationAfterMidnight"] = "В небе фейерверк!"
+        };
+
         [TestCase("2026-12-31T20:55:00Z", "Europe/Moscow", "5 минут")]
         [TestCase("2026-12-31T20:59:59Z", "Europe/Moscow", "1 минута")]
         [TestCase("2027-01-01T04:58:30Z", "America/New_York", "2 минуты")]
@@ -128,36 +138,57 @@ namespace FillInTheTextBot.Services.Tests
         [TestCase("2026-12-31T23:59:00Z", "", "несколько минут")]
         [TestCase("2026-12-31T23:59:00Z", null, "несколько минут")]
         [TestCase("2026-12-31T23:59:00Z", "Invalid/Zone", "несколько минут")]
-        public void ApplyNewYearCountdown_UsesLocalTime(string utc, string zone, string expected)
+        public void ApplyNewYearPhrases_UsesLocalTime(string utc, string zone, string expected)
         {
-            const string text = "До Нового года всего несколько минут. Ещё несколько минут. Тут забили куранты! 🎉";
+            const string text = "{{opening}} Ещё несколько минут. {{celebration}} 🎉";
 
-            var result = StoryComputations.ApplyNewYearCountdown(text, zone, DateTimeOffset.Parse(utc));
+            var result = StoryComputations.ApplyNewYearPhrases(text, Phrases, zone, DateTimeOffset.Parse(utc));
 
-            Assert.That(result, Is.EqualTo($"До Нового года всего {expected}. Ещё несколько минут. Тут забили куранты! 🎉"));
+            Assert.That(result, Is.EqualTo($"Осталось {expected}. Ещё несколько минут. Бьют часы! 🎉"));
         }
 
         [TestCase("2026-12-31T20:55:00Z", "Asia/Yekaterinburg")]
         [TestCase("2026-12-31T21:00:00Z", "Europe/Moscow")]
         [TestCase("2027-01-01T04:58:30Z", "Europe/Moscow")]
         [TestCase("2027-01-07T23:59:59Z", "UTC")]
-        public void ApplyNewYearCountdown_AfterLocalMidnight_ReplacesOpeningAndChimes(string utc, string zone)
+        public void ApplyNewYearPhrases_AfterLocalMidnight_ReplacesOpeningAndChimes(string utc, string zone)
         {
-            const string text = "До Нового года всего несколько минут. Ты сидишь у ёлки, и вдруг — тук-тук! 🚪\r\nТут забили куранты! 🎉 Вы загадали желания.";
+            const string text = "{{opening}} Ты сидишь у ёлки.\r\n{{celebration}} 🎉 Вы загадали желания.";
 
-            var result = StoryComputations.ApplyNewYearCountdown(text, zone, DateTimeOffset.Parse(utc));
+            var result = StoryComputations.ApplyNewYearPhrases(text, Phrases, zone, DateTimeOffset.Parse(utc));
 
-            Assert.That(result, Is.EqualTo("Наступил Новый год! Ты сидишь у ёлки, и вдруг — тук-тук! 🚪\r\nТут за окном загремел салют! 🎉 Вы загадали желания."));
+            Assert.That(result, Is.EqualTo("Уже январь! Ты сидишь у ёлки.\r\nВ небе фейерверк! 🎉 Вы загадали желания."));
         }
 
         [Test]
-        public void ApplyNewYearCountdown_AfterLocalMidnight_PreservesMatchingPlayerAnswer()
+        public void ApplyNewYearPhrases_DoesNotExpandTokensInAnswers()
         {
-            const string text = "До Нового года всего несколько минут. Подарок — Тут забили куранты!\nТут забили куранты! 🎉";
+            const string text = "{{opening}} Подарок — {{opening}} и {{celebration}}.\n{{celebration}} 🎉";
 
-            var result = StoryComputations.ApplyNewYearCountdown(text, "UTC", DateTimeOffset.Parse("2027-01-01T00:00:00Z"));
+            var result = StoryComputations.ApplyNewYearPhrases(text, Phrases, "UTC", DateTimeOffset.Parse("2027-01-01T00:00:00Z"));
 
-            Assert.That(result, Is.EqualTo("Наступил Новый год! Подарок — Тут забили куранты!\nТут за окном загремел салют! 🎉"));
+            Assert.That(result, Is.EqualTo("Уже январь! Подарок — {{opening}} и {{celebration}}.\nВ небе фейерверк! 🎉"));
+        }
+
+        [Test]
+        public void ApplyNewYearPhrases_IncompleteMidnightPair_UsesBothDefaults()
+        {
+            var phrases = new Dictionary<string, string>(Phrases);
+            phrases.Remove("celebrationAfterMidnight");
+
+            var result = StoryComputations.ApplyNewYearPhrases("{{opening}} {{celebration}}", phrases,
+                "UTC", DateTimeOffset.Parse("2027-01-01T00:00:00Z"));
+
+            Assert.That(result, Is.EqualTo("Осталось несколько минут. Бьют часы!"));
+        }
+
+        [TestCase("Обычный текст.", "Обычный текст.")]
+        [TestCase("{{opening}} Ты у ёлки. {{celebration}}🎉", "Ты у ёлки. 🎉")]
+        public void ApplyNewYearPhrases_WithoutPayload_DoesNotExposeTokens(string text, string expected)
+        {
+            var result = StoryComputations.ApplyNewYearPhrases(text, null, "UTC", DateTimeOffset.Parse("2027-01-01T00:00:00Z"));
+
+            Assert.That(result, Is.EqualTo(expected));
         }
 
         [TestCase("2026-12-31T20:59:59Z", "2026-12-31")]
