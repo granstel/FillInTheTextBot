@@ -153,9 +153,9 @@ namespace FillInTheTextBot.Services.Tests
             var phrases = dialog.Payload[Source.Default].StoryPhrases;
             Assert.That(result.Text, Does.Contain(phrases[opening].Replace("{{minutes}}", minutes)));
             Assert.That(result.Text, Does.Contain(phrases[celebration]));
-            Assert.That(result.Text, Does.Not.Contain("{{"));
+            Assert.That(result.Text, Does.Not.Contain("{"));
             Assert.That(result.Text.Length, Is.LessThanOrEqualTo(1024));
-            Assert.That(result.AlternativeText, Does.Not.Contain("{{"));
+            Assert.That(result.AlternativeText, Does.Not.Contain("{"));
             Assert.That(result.AlternativeText, Does.Not.Contain("🎉"));
             _dialogflowService.Verify(s => s.SetContextAsync(
                 request.SessionId, request.ScopeKey, "savedText", 5,
@@ -177,13 +177,24 @@ namespace FillInTheTextBot.Services.Tests
             var speech = messages.Single(m => m.GetProperty("type").GetString() == "0").GetProperty("speech")[0].GetString();
             var payload = messages.Single(m => m.GetProperty("type").GetString() == "4").GetProperty("payload");
 
+            // Dialogflow ES снимает один слой фигурных скобок в тексте и в payload.
+            static string Unescape(string value) => Regex.Replace(value, @"\{(\{+\w+\}+)\}", "$1");
+
+            var customPayload = Struct.Parser.ParseJson(payload.GetRawText());
+            var phrases = customPayload.Fields["Default"].StructValue.Fields["StoryPhrases"].StructValue;
+            foreach (var phrase in phrases.Fields.Values)
+            {
+                phrase.StringValue = Unescape(phrase.StringValue);
+            }
+
+            Assert.That(phrases.Fields["countdown"].StringValue, Does.Contain("{{minutes}}"));
             return new QueryResult
             {
                 Intent = new Intent { DisplayName = intent.RootElement.GetProperty("name").GetString() },
                 Action = response.GetProperty("action").GetString(),
                 AllRequiredParamsPresent = true,
-                FulfillmentText = Regex.Replace(speech, @"\$\w+", new string('я', 25)),
-                FulfillmentMessages = { new Intent.Types.Message { Payload = Struct.Parser.ParseJson(payload.GetRawText()) } }
+                FulfillmentText = Regex.Replace(Unescape(speech), @"\$\w+", new string('я', 25)),
+                FulfillmentMessages = { new Intent.Types.Message { Payload = customPayload } }
             }.ToDialog();
         }
 
