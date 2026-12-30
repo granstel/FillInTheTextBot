@@ -129,20 +129,21 @@ namespace FillInTheTextBot.Services.Tests
                 It.Is<IDictionary<string, string>>(p => p["text"] == "История" && p["alternativeText"] == "История")), Times.Once);
         }
 
-        [Test]
-        public async Task GetResponseAsync_NewYearGuest_SavesCountdownBeforeRepeat()
+        [TestCase("2026-12-31T20:57:10Z", "До Нового года всего 3 минуты. Тут забили куранты!")]
+        [TestCase("2026-12-31T21:00:00Z", "Наступил Новый год! Тут за окном загремел салют!")]
+        public async Task GetResponseAsync_NewYearGuest_SavesLocalWordingForRepeat(string utc, string expected)
         {
-            _time.Setup(t => t.GetUtcNow()).Returns(DateTimeOffset.Parse("2026-12-31T20:57:10Z"));
+            _time.Setup(t => t.GetUtcNow()).Returns(DateTimeOffset.Parse(utc));
             SetupDialog(new Dialog
             {
                 IntentName = "62-NewYearGuest-text",
                 Action = "saveToRepeat",
-                Response = "До Нового года всего несколько минут. Тук-тук! 🚪",
+                Response = "До Нового года всего несколько минут. Тут забили куранты! 🎉",
                 Payload = new Payload
                 {
                     [Source.Default] = new SourcePayload
                     {
-                        Replacements = new Dictionary<string, string> { ["🚪"] = "" }
+                        Replacements = new Dictionary<string, string> { ["🎉"] = "" }
                     }
                 }
             });
@@ -150,8 +151,8 @@ namespace FillInTheTextBot.Services.Tests
 
             var result = await _target.GetResponseAsync(request);
 
-            Assert.That(result.Text, Is.EqualTo("До Нового года всего 3 минуты. Тук-тук! 🚪"));
-            Assert.That(result.AlternativeText, Is.EqualTo("До Нового года всего 3 минуты. Тук-тук! "));
+            Assert.That(result.Text, Is.EqualTo(expected + " 🎉"));
+            Assert.That(result.AlternativeText, Is.EqualTo(expected + " "));
             _dialogflowService.Verify(s => s.SetContextAsync(
                 request.SessionId, request.ScopeKey, "savedText", 5,
                 It.Is<IDictionary<string, string>>(p => p["text"] == result.Text && p["alternativeText"] == result.AlternativeText)), Times.Once);

@@ -88,7 +88,7 @@ namespace FillInTheTextBot.Services
             }
         }
 
-        // Опрос может закончиться уже после полуночи. Уточняем время только в начале готовой истории.
+        // Опрос может закончиться уже после полуночи. Выбираем обе фразы при выдаче готовой истории.
         public static string ApplyNewYearCountdown(string text, string timeZoneId, DateTimeOffset now)
         {
             const string start = "До Нового года всего ";
@@ -106,6 +106,15 @@ namespace FillInTheTextBot.Services
             // Новогодняя ротация продолжается до 7 января включительно.
             if (local.Month == 1 && local.Day <= 7)
             {
+                // Все ответы игрока стоят до курантов. Совпадения в самих ответах сохраняем.
+                const string chimes = "Тут забили куранты!";
+                var index = text.LastIndexOf(chimes, StringComparison.Ordinal);
+                if (index >= fallback.Length)
+                {
+                    return "Наступил Новый год!" + text[fallback.Length..index]
+                        + "Тут за окном загремел салют!" + text[(index + chimes.Length)..];
+                }
+
                 return "Наступил Новый год!" + text[fallback.Length..];
             }
 
